@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhật ký làm game — Muchoco</title>
+<meta name="description" content="Nhật ký phát triển Muchoco: mỗi ngày một ảnh chơi thử, vài thay đổi và một câu hỏi cho người thử.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F2E7">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Muchoco">
+<meta property="og:title" content="Muchoco · Nhật ký làm game">
+<meta property="og:description" content="Nhật ký phát triển Muchoco: ảnh chơi thử mới nhất, thay đổi chính và câu hỏi cho người thử theo từng ngày.">
+<meta property="og:url" content="https://izu117.github.io/muchoco-devlog/">
+<meta property="og:image" content="https://izu117.github.io/muchoco-devlog/day-02.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F223D'/%3E%3Cpath d='M7 8.5l3.5 3.5L7 15.5M12.5 8.5L16 12l-3.5 3.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6.5 19h11' stroke='%23F26419' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-image-off" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 3l18 18M5.5 17.5l4-4M14.5 9.5h.01"/></symbol>
+</svg>
+
+<a class="skip" href="#entry-stage" id="skip-link">Bỏ qua tới nhật ký</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./" id="brand-link">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#0F223D"/><path d="M7 8.5l3.5 3.5L7 15.5M12.5 8.5L16 12l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 19h11" fill="none" stroke="#F26419" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="brand-name">Muchoco</span>
+      <span class="brand-sub"><span aria-hidden="true">·</span> Nhật ký làm game</span>
+    </a>
+    <button type="button" class="btn btn-ghost" id="archive-btn" hidden>
+      <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg>
+      <span>Xem tất cả</span>
+      <span class="count-badge" id="archive-btn-count">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" data-notice="duplicate-date" role="status" hidden>
+    <p></p><button type="button" class="notice-close">Đóng</button>
+  </div>
+  <div class="notice" data-notice="missing-hash" role="status" hidden>
+    <p></p><button type="button" class="notice-close">Đóng</button>
+  </div>
+
+  <section id="state-panel" class="state-panel" data-state="loading" aria-live="polite">
+    <h2 id="state-title">Đang tải nhật ký…</h2>
+    <p id="state-text"></p>
+    <button type="button" class="btn btn-primary" id="state-reload" hidden>Tải lại</button>
+  </section>
+
+  <article id="entry-stage" class="stage" hidden>
+    <div class="stage-media">
+      <div class="frame" id="hero-frame">
+        <img id="hero-img" width="1280" height="720" fetchpriority="high" decoding="async" alt="">
+        <div class="media-fallback" id="hero-fallback" hidden></div>
+      </div>
+      <nav class="day-nav" aria-label="Chuyển ngày nhật ký">
+        <button type="button" class="btn btn-ghost" id="prev-btn">
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-left"/></svg>
+          <span>Ngày trước</span>
+        </button>
+        <p class="counter" id="counter"></p>
+        <button type="button" class="btn btn-ghost" id="next-btn">
+          <span>Ngày sau</span>
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="panel">
+      <div class="meta-row">
+        <span class="day-badge" id="day-badge"><span class="dot" aria-hidden="true"></span><span id="day-label"></span></span>
+        <time id="entry-date"></time>
+        <span class="chip" id="entry-version"></span>
+      </div>
+      <h1 id="entry-title" tabindex="-1"></h1>
+
+      <div class="changes">
+        <p class="kicker">Vừa làm được</p>
+        <ul id="entry-changes"></ul>
+      </div>
+
+      <div class="callout" id="entry-question-box" hidden>
+        <p class="callout-kicker">Muốn bạn thử</p>
+        <p id="entry-question"></p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="copy-btn">
+          <svg class="ic" aria-hidden="true" focusable="false"><use id="copy-icon" href="#i-link"/></svg>
+          <span id="copy-label">Sao chép liên kết</span>
+        </button>
+        <a class="btn btn-ghost" id="video-link" target="_blank" rel="noopener noreferrer" hidden>
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
+          <span>Xem video</span>
+        </a>
+      </div>
+      <p class="copy-status" id="copy-status" aria-live="polite"></p>
+    </div>
+  </article>
+
+  <figure id="entry-extra" class="extra-plate" hidden>
+    <div class="frame extra-frame" id="extra-frame">
+      <img id="extra-img" loading="lazy" decoding="async" alt="">
+      <div class="media-fallback" id="extra-fallback" hidden></div>
+    </div>
+    <figcaption class="extra-caption">
+      <span id="extra-caption-text"></span>
+      <a class="extra-open" id="extra-open" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
+        <span>Mở ảnh đầy đủ</span>
+      </a>
+    </figcaption>
+  </figure>
+
+  <section id="archive-section" class="archive" aria-labelledby="archive-heading" hidden>
+    <div class="archive-head">
+      <h2 id="archive-heading" tabindex="-1">Tất cả nhật ký</h2>
+      <p class="muted" id="archive-count"></p>
+    </div>
+    <ul class="archive-grid" id="archive-grid"></ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Muchoco · Nhật ký làm game</p>
+    <p>Mốc ngày theo giờ Việt Nam (UTC+7)</p>
+  </div>
+</footer>
+
+</body>
+</html>

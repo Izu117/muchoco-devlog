@@ -1,0 +1,38 @@
+[
+  {
+    "day": 1,
+    "date": "2026-12-17",
+    "version": "Cảng 01",
+    "title": "Bunny đặt chân lên bến cảng",
+    "image": "day-01.webp",
+    "alt": "Bunny trong sân cảng ở góc nhìn sau vai",
+    "changes": [
+      "Dựng sân cảng và thử góc nhìn sau vai Bunny.",
+      "Đặt vòng A giữa sân để người chơi biết đường tiến lên."
+    ],
+    "question": "Vừa vào sân, bạn nhìn thấy điểm A ở đâu?",
+    "video": null
+  },
+  {
+    "day": 2,
+    "date": "2026-12-18",
+    "version": "Cảng 02–11",
+    "title": "Kiwi biết đánh sườn khi Bunny giữ A",
+    "image": "day-02.webp",
+    "alt": "Bunny và Kiwi tiến vào sân có các khối chắn xanh quanh điểm A",
+    "changes": [
+      "Bunny vừa chạy vừa thay băng trên dốc; 2v2 có sát thương, hồi sinh, thắng thua.",
+      "Bot biết tìm chỗ núp, đi vòng đánh sườn và đổi người giữ A.",
+      "V11: Thử đồng bộ 2 cửa sổ TCP cùng máy (script khớp 1203 nhịp, chưa phải LAN)."
+    ],
+    "question": "Khi Kiwi báo đánh sườn, bạn giữ A hay đi cùng?",
+    "video": null,
+    "extra": {
+      "image": "day-02-v11.webp",
+      "width": 1920,
+      "height": 604,
+      "alt": "Hai cửa sổ đồng bộ V11 ở nhịp 0052: bên trái P1 Bunny máy chủ cùng Kiwi tiến vào A, bên phải P2 Ruby máy khách giữ vòng A",
+      "caption": "V11 · Ảnh chụp từ script chạy hai cửa sổ cục bộ (P1 Bunny máy chủ, P2 Ruby máy khách, TCP cùng máy — chưa phải LAN)."
+    }
+  }
+]
