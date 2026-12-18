@@ -16,23 +16,102 @@
   {
     "day": 2,
     "date": "2026-12-18",
-    "version": "Cảng 02–14",
-    "title": "Giờ chọn được cả Trúc rồi",
-    "image": "day-02-v14.webp",
-    "alt": "Bunny đang Bứt tốc cùng Mây, bot gấu trúc đội xanh, lao vào A. Trúc bật Khiên tre giữ A, còn Bông, bot thỏ đội đỏ, đứng trên ban công.",
-    "changes": [
-      "Chơi một mình với 3 bot, chọn Bunny hoặc gấu trúc Trúc.",
-      "Bấm F để Bứt tốc với Bunny hoặc bật Khiên tre với Trúc.",
-      "LAN 2v2 tạo phòng được rồi, mất mạng vào lại được, P2 đỡ trễ."
+    "version": "V02–V30 → U02",
+    "heroVersion": "V28",
+    "title": "Chiều nay mình bê cả game sang Unity luôn",
+    "summary": "Sáng nay vẫn còn cái sân bé tí với mỗi điểm A. Làm một hồi lên tận V30 bên Godot, đủ 10 đứa tranh nhau 3 điểm, chiều lại có thêm bản Unity U02.",
+    "image": "d02-hero-v28.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Cảng Sóng bản V28 với A ở Kho đồ, B ở giữa và C ở Cầu tàu. Cú Mây bên trái, Bunny sáng vàng với F+X ×2 ở giữa, gấu trúc Mật bên phải. Phía trên là bảng 5v5 và cảnh báo vàng Địch gần chuông B · 20 m.",
+    "highlights": [
+      {
+        "id": "cang-song",
+        "version": "V15–V22",
+        "label": "Cảng Sóng",
+        "title": "Cái sân cũ chật quá rồi",
+        "text": "Đang 2v2 tranh mỗi điểm A, mình tăng lên 5v5 rồi làm hẳn cái cảng mới tên Cảng Sóng. Giờ có cả A, B, C, có dốc leo lên mái nhà, hết hiệp thì đổi sân. Trong clip V22 anh em để ý mấy dòng đồng đội báo giữ điểm với gọi nhau tiến vào C nhé.",
+        "video": "d02-cang-song-v22.mp4",
+        "poster": "d02-cang-song-v22-poster.webp",
+        "width": 854,
+        "height": 480,
+        "alt": "Một trận 5v5 trên Cảng Sóng bản V22 với ba điểm A, B, C và đường dốc lên mái nhà."
+      },
+      {
+        "id": "may-chuong",
+        "version": "V14 · V22 · V28",
+        "label": "Trúc và Mây",
+        "title": "Nhìn gần mới thấy Mây đáng yêu thật",
+        "text": "Tấm cận mặt cú Mây này mình chụp ở V22. Gấu trúc Trúc có Khiên tre đỡ đạn, giờ được 30 giáp, còn Mây đặt Chuông gió, địch đến gần là chuông reo. Đến V28 chuông còn báo đủ 8 hướng, có cả chữ SAU LƯNG, anh em nhìn cái chuông vàng ở ảnh đầu bài ấy.",
+        "image": "d02-may-v22.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "Cận cảnh khuôn mặt cú Mây ở Cảng Sóng bản V22."
+      },
+      {
+        "id": "bung-no",
+        "version": "V24–V25 · V28",
+        "label": "Bunny Bùng nổ",
+        "title": "Thử bấm cả F lẫn X xem sao",
+        "text": "Clip V25 đây, Bunny có nội tại Bẻ lái giữa không trung, F Bứt tốc và X Bùng nổ. Sang V28, X mở sau 12 giây, dùng xong hồi 20 giây, bật cùng F thì chạy nhanh gấp đôi, mình đo được 9,8 m/s. Mặc định chỉ Bunny nhảy đôi, lên được 2,69 m, thích thì bật cho cả hội ở sảnh.",
+        "video": "d02-bung-no-v25.mp4",
+        "poster": "d02-bung-no-v25-poster.webp",
+        "width": 854,
+        "height": 480,
+        "alt": "Bunny bật Bùng nổ rồi lao về phía trước trong bản V25."
+      },
+      {
+        "id": "lan-v30",
+        "version": "V12–V13 · V30",
+        "label": "Phòng LAN",
+        "title": "Cả hai cùng thích Bunny thì sao?",
+        "text": "V30 cho P1 và P2 thoải mái chọn Bunny, Trúc hoặc Mây, trùng nhau cũng được, đổi sân vẫn giữ nguyên. Phòng LAN 5v5 tạo và vào qua mạng nội bộ, rớt mạng vào lại được, có dự đoán di chuyển cho P2 đỡ trễ. Mình mới mở hai cửa sổ nối nội bộ trên cùng một máy (loopback) để thử, chưa thử trên hai máy riêng.",
+        "image": "d02-lan-v30.webp",
+        "width": 800,
+        "height": 450,
+        "alt": "Sảnh LAN bản V30 với hai cột chọn Bunny, Trúc hoặc Mây cho P1 và P2."
+      },
+      {
+        "id": "unity-u02",
+        "version": "U01–U02",
+        "label": "Sang Unity",
+        "title": "Rồi chiều mình mở Unity lên",
+        "text": "Mình bê cả game sang Unity vì muốn sau này chơi 5v5 ngon trên điện thoại, nhắm iPhone 12 trước. Clip ghép hai trận riêng chạy cùng đường mở màn, bên trái Godot V30, bên phải Unity U02. U02 mới chạy trên Windows, chưa thử trên hai máy riêng hay điện thoại. Còn ba lỗi nhỏ chờ sửa: HUD ghi nhầm tên người hỗ trợ ở hiệp 1 và 4, chấm báo lượt nhảy bên khách có thể lệch nếu bật/tắt nhảy đôi khác chủ phòng, tâm ngắm hơi chìm vào biển B.",
+        "video": "d02-unity-u02.mp4",
+        "poster": "d02-unity-u02-poster.webp",
+        "width": 1200,
+        "height": 426,
+        "wide": true,
+        "alt": "Godot V30 bên trái và Unity U02 bên phải. Hai trận riêng, cùng một đường chạy lúc bắt đầu trận."
+      }
     ],
-    "question": "Có ai rảnh vào LAN thử với mình một trận trên hai máy không?",
-    "video": null,
-    "extra": {
-      "image": "day-02-v14-dual.webp",
-      "width": 1920,
-      "height": 604,
-      "alt": "Hai góc nhìn lúc 00:35. Bên trái là Bunny (P1) đang Bứt tốc, bên phải là Trúc (P2) bật Khiên tre đối đầu với Mây ở A.",
-      "caption": "Mình mới thử trên một máy, mở hai cửa sổ cạnh nhau cho Bunny (P1) và Trúc (P2) tự đánh tranh A lúc 00:35."
-    }
+    "minor": [
+      {
+        "version": "V02–V10",
+        "text": "Gắn xương cho Bunny, chỉnh dáng chạy, cho vừa chạy vừa thay đạn rồi thử 2v2 với bot quanh A."
+      },
+      {
+        "version": "V11–V13",
+        "text": "Lần đầu đồng bộ qua TCP trên cùng máy, làm phòng LAN, vào lại khi rớt mạng và dự đoán bước chạy của P2."
+      },
+      {
+        "version": "V14–V15",
+        "text": "Thêm gấu trúc Trúc, cho mỗi đứa một chiêu ở phím F rồi tăng từ 2v2 lên 5v5."
+      },
+      {
+        "version": "V16–V21",
+        "text": "Dựng Cảng Sóng với A, B, C, thêm đổi sân, gọi đồng đội tới giúp và sửa lỗi rê chuột lúc bắn."
+      },
+      {
+        "version": "V23–V29",
+        "text": "Thử cân bằng, thêm Bẻ lái, X Bùng nổ, chuông báo 8 hướng, chỉnh cách bot nhìn, hỗ trợ và chọn góc bắn."
+      },
+      {
+        "version": "U01–U02",
+        "text": "Chuyển phần lõi sang Unity, sửa chữ bị ngược ở B và trên mái, đưa HUD với vệt Bứt tốc trở lại."
+      }
+    ],
+    "question": "Anh em có ai rảnh mang máy qua thử LAN với mình một trận không?",
+    "video": null
   }
 ]

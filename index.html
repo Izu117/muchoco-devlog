@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhật ký làm game — Muchoco</title>
-<meta name="description" content="Mình đang làm một game bắn súng tên Muchoco. Làm được gì mới thì đăng lên đây khoe anh em.">
+<meta name="description" content="Mình đang làm Muchoco, một game bắn súng 5v5 toàn thỏ, gấu trúc với cú. Hôm nào làm được gì hay hay mình quay lại cho anh em xem.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F2E7">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Muchoco">
 <meta property="og:title" content="Muchoco · Nhật ký làm game">
-<meta property="og:description" content="Mấy hôm nay mình làm Muchoco đến đâu rồi, vào xem thử nhé.">
+<meta property="og:description" content="Mình đang làm Muchoco, một game bắn súng 5v5 toàn thỏ, gấu trúc với cú. Hôm nào làm được gì hay hay mình quay lại cho anh em xem.">
 <meta property="og:url" content="https://izu117.github.io/muchoco-devlog/">
-<meta property="og:image" content="https://izu117.github.io/muchoco-devlog/day-02-v14.webp">
+<meta property="og:image" content="https://izu117.github.io/muchoco-devlog/d02-hero-v28.webp">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,6 +31,9 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
   <symbol id="i-image-off" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 3l18 18M5.5 17.5l4-4M14.5 9.5h.01"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
 </svg>
 
 <a class="skip" href="#entry-stage" id="skip-link">Bỏ qua tới nhật ký</a>
@@ -64,70 +67,102 @@
     <button type="button" class="btn btn-primary" id="state-reload" hidden>Tải lại</button>
   </section>
 
-  <article id="entry-stage" class="stage" hidden>
-    <div class="stage-media">
-      <div class="frame" id="hero-frame">
-        <img id="hero-img" width="1280" height="720" fetchpriority="high" decoding="async" alt="">
-        <div class="media-fallback" id="hero-fallback" hidden></div>
+  <article id="entry-stage" class="entry" hidden>
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="meta-row">
+          <span class="day-badge" id="day-badge"><span class="dot" aria-hidden="true"></span><span id="day-label"></span></span>
+          <time id="entry-date"></time>
+          <span class="chip" id="entry-version"></span>
+        </div>
+        <h1 id="entry-title" tabindex="-1"></h1>
+        <p class="hero-summary" id="entry-summary" hidden></p>
+
+        <div class="changes" hidden>
+          <p class="kicker">Vừa làm được</p>
+          <ul id="entry-changes"></ul>
+        </div>
+
+        <nav class="jump-nav" id="jump-nav" aria-label="Điểm nổi bật" hidden></nav>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-ghost" id="copy-btn">
+            <svg class="ic" aria-hidden="true" focusable="false"><use id="copy-icon" href="#i-link"/></svg>
+            <span id="copy-label">Chép link</span>
+          </button>
+          <a class="btn btn-ghost" id="video-link" target="_blank" rel="noopener noreferrer" hidden>
+            <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
+            <span>Xem video</span>
+          </a>
+        </div>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
       </div>
-      <nav class="day-nav" aria-label="Chuyển ngày nhật ký">
-        <button type="button" class="btn btn-ghost" id="prev-btn">
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-left"/></svg>
-          <span>Ngày trước</span>
-        </button>
-        <p class="counter" id="counter"></p>
-        <button type="button" class="btn btn-ghost" id="next-btn">
-          <span>Ngày sau</span>
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg>
-        </button>
-      </nav>
+
+      <div class="hero-media">
+        <div class="frame frame-hero" id="hero-frame">
+          <img id="hero-img" width="1280" height="720" fetchpriority="high" decoding="async" alt="">
+          <div class="media-fallback" id="hero-fallback" hidden></div>
+        </div>
+        <div class="media-bar" id="hero-bar">
+          <span class="media-note" id="hero-note"></span>
+          <a class="media-link" id="hero-open" target="_blank" rel="noopener noreferrer">
+            <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
+            <span>Xem ảnh lớn</span>
+          </a>
+        </div>
+      </div>
     </div>
 
-    <div class="panel">
-      <div class="meta-row">
-        <span class="day-badge" id="day-badge"><span class="dot" aria-hidden="true"></span><span id="day-label"></span></span>
-        <time id="entry-date"></time>
-        <span class="chip" id="entry-version"></span>
+    <figure id="entry-extra" class="extra-plate" hidden>
+      <div class="frame extra-frame" id="extra-frame">
+        <img id="extra-img" loading="lazy" decoding="async" alt="">
+        <div class="media-fallback" id="extra-fallback" hidden></div>
       </div>
-      <h1 id="entry-title" tabindex="-1"></h1>
-
-      <div class="changes">
-        <p class="kicker">Vừa làm được</p>
-        <ul id="entry-changes"></ul>
-      </div>
-
-      <div class="callout" id="entry-question-box" hidden>
-        <p class="callout-kicker">Hỏi anh em chút</p>
-        <p id="entry-question"></p>
-      </div>
-
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="copy-btn">
-          <svg class="ic" aria-hidden="true" focusable="false"><use id="copy-icon" href="#i-link"/></svg>
-          <span id="copy-label">Chép link</span>
-        </button>
-        <a class="btn btn-ghost" id="video-link" target="_blank" rel="noopener noreferrer" hidden>
+      <figcaption class="extra-caption">
+        <span id="extra-caption-text"></span>
+        <a class="media-link" id="extra-open" target="_blank" rel="noopener noreferrer">
           <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
-          <span>Xem video</span>
+          <span>Xem ảnh lớn</span>
         </a>
-      </div>
-      <p class="copy-status" id="copy-status" aria-live="polite"></p>
-    </div>
-  </article>
+      </figcaption>
+    </figure>
 
-  <figure id="entry-extra" class="extra-plate" hidden>
-    <div class="frame extra-frame" id="extra-frame">
-      <img id="extra-img" loading="lazy" decoding="async" alt="">
-      <div class="media-fallback" id="extra-fallback" hidden></div>
+    <section id="highlights-section" class="highlights" aria-labelledby="highlights-heading" hidden>
+      <div class="section-head">
+        <h2 id="highlights-heading">Điểm nổi bật</h2>
+        <p class="muted" id="highlights-count"></p>
+      </div>
+      <div id="highlights-list" class="highlights-list"></div>
+    </section>
+
+    <section id="minor-section" class="minor-section" aria-label="Các bản nhỏ khác" hidden>
+      <details id="minor-details" class="minor-box">
+        <summary class="minor-summary">
+          <span class="minor-title">Xem các bản nhỏ</span>
+          <span class="count-badge count-soft" id="minor-count"></span>
+          <svg class="ic minor-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
+        </summary>
+        <ul id="minor-list" class="minor-list"></ul>
+      </details>
+    </section>
+
+    <div class="callout" id="entry-question-box" hidden>
+      <p class="callout-kicker">Hỏi anh em chút</p>
+      <p id="entry-question"></p>
     </div>
-    <figcaption class="extra-caption">
-      <span id="extra-caption-text"></span>
-      <a class="extra-open" id="extra-open" target="_blank" rel="noopener noreferrer">
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
-        <span>Xem ảnh lớn</span>
-      </a>
-    </figcaption>
-  </figure>
+
+    <nav class="day-nav" aria-label="Chuyển ngày nhật ký">
+      <button type="button" class="btn btn-ghost" id="prev-btn">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-left"/></svg>
+        <span>Ngày trước</span>
+      </button>
+      <p class="counter" id="counter"></p>
+      <button type="button" class="btn btn-ghost" id="next-btn">
+        <span>Ngày sau</span>
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg>
+      </button>
+    </nav>
+  </article>
 
   <section id="archive-section" class="archive" aria-labelledby="archive-heading" hidden>
     <div class="archive-head">
