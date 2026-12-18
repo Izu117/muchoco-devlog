@@ -455,7 +455,7 @@
       img.decoding = 'async';
       if (h.width && h.height) { img.width = h.width; img.height = h.height; }
       var big = openLink('Xem ảnh lớn');
-      bar.append(node('span', 'media-note'), big);
+      bar.append(node('span', 'media-note', h.version ? 'Ảnh bản ' + h.version : ''), big);
       frame.append(img, fb);
       wrap.append(frame, bar);
       loadImage(img, fb, { date: key, image: h.image, alt: h.alt }, big, 'Chưa tải được ảnh của mục này');
@@ -511,7 +511,7 @@
       frag.appendChild(buildHighlight(e, h, i, token, videos));
       var a = node('a', 'jump-pill');
       a.href = '#' + e.date + '/' + h.id;
-      a.append(node('span', 'jump-idx', pad2(i + 1)), node('span', null, h.label || h.title));
+      a.append(node('span', 'jump-idx', pad2(i + 1)), node('span', null, h.label || h.title), icon('right', 'ic jump-arrow'));
       a.addEventListener('click', function (ev) {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
         if (window.location.hash === a.hash) {
@@ -585,7 +585,8 @@
 
     el.heroFrame.style.aspectRatio = (e.width && e.height) ? e.width + ' / ' + e.height : '16 / 9';
     if (e.width && e.height) { el.heroImg.width = e.width; el.heroImg.height = e.height; }
-    el.heroNote.textContent = e.heroVersion ? 'Ảnh bản ' + e.heroVersion : '';
+    var hv = e.heroVersion || e.version;
+    el.heroNote.textContent = hv ? 'Ảnh bản ' + hv : '';
     loadImage(el.heroImg, el.heroFb, e, el.heroOpen);
 
     buildHighlights(e, token);
@@ -720,6 +721,8 @@
     } else {
       showNotice('missing-hash', 'Không tìm thấy mục "' + hlPart + '" trong ngày ' +
         formatDate(entries[current].date) + '. Đang mở đầu bài.');
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
+      el.title.focus({ preventScroll: true });
     }
   }
   function selectFromHash() {
