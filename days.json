@@ -3,36 +3,36 @@
     "day": 1,
     "date": "2026-12-17",
     "version": "Cảng 01",
-    "title": "Bunny đặt chân lên bến cảng",
+    "title": "Cho Bunny chạy thử quanh cảng",
     "image": "day-01.webp",
-    "alt": "Bunny trong sân cảng ở góc nhìn sau vai",
+    "alt": "Sân cảng nhìn từ sau vai Bunny",
     "changes": [
-      "Dựng sân cảng và thử góc nhìn sau vai Bunny.",
-      "Đặt vòng A giữa sân để người chơi biết đường tiến lên."
+      "Dựng sân cảng rồi thử đặt camera sau vai Bunny.",
+      "Đặt điểm A ngay giữa sân."
     ],
-    "question": "Vừa vào sân, bạn nhìn thấy điểm A ở đâu?",
+    "question": "Mới nhìn vào có thấy ngay điểm A không?",
     "video": null
   },
   {
     "day": 2,
     "date": "2026-12-18",
     "version": "Cảng 02–14",
-    "title": "Bunny bứt tốc, gấu trúc Trúc bật khiên tre",
+    "title": "Giờ chọn được cả Trúc rồi",
     "image": "day-02-v14.webp",
-    "alt": "Bunny bật Bứt tốc cùng gấu trúc Mây tiến vào điểm A, đối mặt Trúc bật Khiên tre và Bông trên ban công",
+    "alt": "Bunny đang Bứt tốc cùng Mây, bot gấu trúc đội xanh, lao vào A. Trúc bật Khiên tre giữ A, còn Bông, bot thỏ đội đỏ, đứng trên ban công.",
     "changes": [
-      "Chọn Bunny (Bứt tốc +85%) hoặc gấu trúc Trúc (Khiên tre 50) với phím F.",
-      "V12–13: Phòng LAN 2v2, tự nối lại, giảm trễ P2 (chưa thử 2 máy thật).",
-      "Bot Mây và Bông biết núp, đánh sườn, tranh A và tự dùng chiêu."
+      "Chơi một mình với 3 bot, chọn Bunny hoặc gấu trúc Trúc.",
+      "Bấm F để Bứt tốc với Bunny hoặc bật Khiên tre với Trúc.",
+      "LAN 2v2 tạo phòng được rồi, mất mạng vào lại được, P2 đỡ trễ."
     ],
-    "question": "Bạn thích chạy nhanh kiểu Bunny hay bật khiên tre giữ A như Trúc?",
+    "question": "Có ai rảnh vào LAN thử với mình một trận trên hai máy không?",
     "video": null,
     "extra": {
       "image": "day-02-v14-dual.webp",
       "width": 1920,
       "height": 604,
-      "alt": "Hai góc nhìn V14 lúc 00:35 đang tranh chấp điểm A: bên trái P1 Bunny dùng Bứt tốc, bên phải P2 gấu trúc Trúc bật Khiên tre đối mặt Mây",
-      "caption": "V14 · Ảnh chụp từ hai cửa sổ game chạy kịch bản trên cùng máy (P1 Bunny, P2 Trúc, LAN TCP — chưa thử 2 máy thật)."
+      "alt": "Hai góc nhìn lúc 00:35. Bên trái là Bunny (P1) đang Bứt tốc, bên phải là Trúc (P2) bật Khiên tre đối đầu với Mây ở A.",
+      "caption": "Mình mới thử trên một máy, mở hai cửa sổ cạnh nhau cho Bunny (P1) và Trúc (P2) tự đánh tranh A lúc 00:35."
     }
   }
 ]

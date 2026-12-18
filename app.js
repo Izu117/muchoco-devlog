@@ -179,7 +179,7 @@
     clearTimeout(copyTimer);
     copyTimer = null;
     el.copyBtn.removeAttribute('data-copied');
-    el.copyLabel.textContent = 'Sao chép liên kết';
+    el.copyLabel.textContent = 'Chép link';
     el.copyIcon.setAttribute('href', '#i-link');
   }
 
