@@ -113,5 +113,106 @@
     ],
     "question": "Anh em có ai rảnh mang máy qua thử LAN với mình một trận không?",
     "video": null
+  },
+  {
+    "day": 3,
+    "date": "2026-12-19",
+    "version": "U03–U11",
+    "heroVersion": "U11",
+    "title": "Bắn trúng rồi, được bao nhiêu đam?",
+    "summary": "Chiều qua mới tới U02, tối mình làm một mạch tới U11 luôn. Hôm nay mình gom lại kể riêng cho anh em, để nguyên bài hôm qua. Mình chuyển hẳn sang Unity 6.3 LTS vì muốn làm game cho điện thoại với làm cho nhanh hơn, còn chạy trên điện thoại thật thế nào thì mình chưa đo.",
+    "image": "d03-hero-u11.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Bunny đứng gần điểm B ở Cảng Sóng bản Unity U11, bắn trúng gấu trúc đỏ hiện số đam 25. Phía trên mỗi đội có 5 chấm, bên dưới có E BỨT TỐC và Q BÙNG NỔ, cạnh điểm B có dấu P2 · 27 m · Đã đánh dấu.",
+    "highlights": [
+      {
+        "id": "u11-chien-dau",
+        "version": "U11",
+        "label": "Tia đạn",
+        "title": "Giờ nhìn rõ đạn bay đi đâu rồi",
+        "text": "Anh em để ý cái vệt sáng mảnh giữa tia đạn ấy, bắn vào đâu là chỗ đấy tóe ra mấy tia lửa nhỏ. Mình còn tự chế cả tiếng súng, 6 kiểu nghe gần với 6 kiểu nghe xa, đứng sau vật cản nghe cũng khác. Vẫn hơi giống súng điện tử, chưa phải tiếng súng thu thật đâu, mà clip ở đây lại không có tiếng. Riêng chỗ B mình thấy dấu ping với mấy dòng báo chiếm điểm vẫn hơi rối.",
+        "video": "d03-u11-combat.mp4",
+        "poster": "d03-u11-combat-poster.webp",
+        "width": 854,
+        "height": 480,
+        "alt": "Bunny bắn ở Cảng Sóng bản U11, tia đạn có lõi sáng mảnh và tia lửa nhỏ bật ra ở chỗ đạn chạm vào."
+      },
+      {
+        "id": "u11-hit-so-dam",
+        "version": "U10 · U11",
+        "label": "Số đam",
+        "title": "25, 50, 75… đến 130 là nằm",
+        "text": "Bắn trúng viên nào là hiện dấu X đỏ viên đấy, còn số đam thì mình cộng dồn theo từng loạt. Anh em nhìn 4 hình này nhé, 25 xanh lơ là mới trúng giáp, sang 50 với 75 màu trắng là đã ăn vào máu rồi. Hết 30 giáp với 100 máu là vừa tròn 130, số nhảy sang màu vàng báo KO. Thanh máu với giáp trên đầu địch mờ đi sau khoảng 0,72 giây, chạy khuất tường là mất ngay.",
+        "image": "d03-u11-hits.webp",
+        "width": 944,
+        "height": 712,
+        "alt": "Bốn khung hình bắn trúng địch với dấu X đỏ và số đam cộng dồn từ 25 xanh lơ sang 50 trắng, 75 trắng rồi 130 vàng khi hạ gục."
+      },
+      {
+        "id": "u10-ads",
+        "version": "U10",
+        "label": "Ngắm bắn",
+        "title": "Để mình tua chậm cho anh em xem",
+        "text": "Clip này mình cho chạy chậm còn 0,25×. Lúc ngắm, mấy vạch thu vào quanh cái chấm ở giữa, bóp cò thì mở ra một chút, riêng cái chấm vẫn đứng yên. Trước máy bên bắn nhìn tổng máu với giáp tụt đi xung quanh để đoán tiếng giáp, hai đứa cùng bắn một con là dễ nhầm lắm. Từ U10 mình để máy chủ tính luôn từng viên ăn bao nhiêu giáp, bao nhiêu máu rồi báo về qua MCH5.",
+        "video": "d03-u10-ads.mp4",
+        "poster": "d03-u10-ads-poster.webp",
+        "width": 854,
+        "height": 480,
+        "alt": "Cảnh ngắm bắn U10 quay chậm 0,25×, các vạch tâm ngắm thu vào quanh chấm giữa cố định rồi mở nhẹ khi bắn."
+      },
+      {
+        "id": "u03-u04-ping",
+        "version": "U03–U04",
+        "label": "Gọi đồng đội",
+        "title": "Bunny chỉ chỗ, bên Mây có thấy không?",
+        "text": "Có đấy, anh em nhìn hai ô bên Mây ấy. Bấm G hoặc chuột giữa để đánh dấu, chơi cảm ứng thì bấm PING. Mỗi đội có một dấu, hiện 5 giây, chờ 2 giây là đánh dấu lại được. Bot gần đấy cũng có thể quay sang ghé qua tối đa 2,4 giây. U04 mình thêm luôn mục Cùng đội khi mở phòng LAN, mặc định vẫn là Đối đầu. À, trước đó ở U03 mình đã sửa hết 3 lỗi của U02, từ tên người hỗ trợ ở hiệp 1 và 4, chấm nhảy bên khách khi bật tắt nhảy đôi đến cái tâm ngắm chìm nghỉm vào biển B, giờ có viền trắng rồi. Bảng đội cũng gọn lại còn 5 chấm mỗi bên. Còn anh em nào nhớ F với X hôm qua thì từ U03.1 đổi rồi nhé, R nạp đạn, E dùng kỹ năng, Q chiêu cuối của Bunny.",
+        "image": "d03-u04-ping.webp",
+        "width": 1280,
+        "height": 780,
+        "alt": "Bốn ô chụp hai phía trong phòng LAN, P1 cầm Bunny đánh dấu vị trí và P2 cầm Mây nhận được dấu của Bunny."
+      },
+      {
+        "id": "u11-lan-mch6",
+        "version": "U04 · U09 · U11",
+        "label": "Thử LAN",
+        "title": "Hai bên đều chọn Trúc, thử bắn nhau xem",
+        "text": "Bên trái với bên phải là hai cửa sổ chủ phòng và khách, đầu trận cả hai cùng cầm Trúc nhưng khác đội. Từ U05 đến U09 mình chỉnh lại cho điểm B bớt nghiêng về đội xanh, sửa cách bot ngắm lên xuống, bám đứa chạy ngang với ló ra ở góc tường. Đồng đội trong vòng 15 m dính đạn thì bot còn biết bắn yểm trợ, mình giữ U09 làm mốc cho đám bot. Sang U11 mình đổi sang MCH6 nên không vào chung phòng với U10 được nữa. Mình thử 4 hiệp với 8 bot, 2 hiệp đối đầu, 2 hiệp cùng đội, hai bên khớp cả 6.370 trạng thái. Nhưng vẫn mới là hai cửa sổ nối nội bộ trên cùng một máy (loopback) thôi anh em ạ, chưa thử hai máy riêng, Wi-Fi hay điện thoại thật.",
+        "video": "d03-u11-lan.mp4",
+        "poster": "d03-u11-lan-poster.webp",
+        "width": 1200,
+        "height": 338,
+        "wide": true,
+        "alt": "Hai cửa sổ U11 đặt cạnh nhau trên cùng một máy, chủ phòng và khách đều cầm Trúc ở hai đội đối đầu lúc bắt đầu hiệp."
+      }
+    ],
+    "minor": [
+      {
+        "version": "U03",
+        "text": "Sửa hết 3 lỗi hiển thị của U02, thu bảng đội lại còn 5 chấm mỗi bên. Mình sửa luôn chỗ bot hay mắc kẹt trên cái khối giữa điểm B."
+      },
+      {
+        "version": "U03.1",
+        "text": "Trên PC giờ R nạp đạn, E dùng kỹ năng, Q bật chiêu cuối, bỏ F với X. Mình cũng chỉnh lại để đỡ bấm nhầm thoát trận."
+      },
+      {
+        "version": "U04",
+        "text": "Bấm G, chuột giữa hoặc nút PING để chỉ chỗ cho đồng đội. Mở phòng LAN thì được chọn Cùng đội hoặc Đối đầu."
+      },
+      {
+        "version": "U05–U06",
+        "text": "Chỉnh cách bot giữ điểm, ngắm đứa đứng cao hơn hoặc thấp hơn, bám đứa chạy ngang với ló lại ở cùng một góc."
+      },
+      {
+        "version": "U07–U09",
+        "text": "Mình xếp lại chỗ xuất phát hai bên cho đối xứng hơn, chỉnh đội hình bọc sườn. Bot cũng biết bắn yểm trợ khi đồng đội gần đấy ăn đạn."
+      },
+      {
+        "version": "U10–U11",
+        "text": "Chốt cách ngắm ADS, để máy chủ báo đam từng viên qua MCH5 rồi MCH6. Thêm tia đạn, tia lửa, dấu X đỏ, số đam cộng dồn với tiếng súng mình tự chế."
+      }
+    ],
+    "question": "Anh em nhìn cái X đỏ với số đam nhảy lên thế này có thấy rối mắt không?",
+    "video": null
   }
 ]
