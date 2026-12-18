@@ -16,23 +16,23 @@
   {
     "day": 2,
     "date": "2026-12-18",
-    "version": "Cảng 02–11",
-    "title": "Kiwi biết đánh sườn khi Bunny giữ A",
-    "image": "day-02.webp",
-    "alt": "Bunny và Kiwi tiến vào sân có các khối chắn xanh quanh điểm A",
+    "version": "Cảng 02–14",
+    "title": "Bunny bứt tốc, gấu trúc Trúc bật khiên tre",
+    "image": "day-02-v14.webp",
+    "alt": "Bunny bật Bứt tốc cùng gấu trúc Mây tiến vào điểm A, đối mặt Trúc bật Khiên tre và Bông trên ban công",
     "changes": [
-      "Bunny vừa chạy vừa thay băng trên dốc; 2v2 có sát thương, hồi sinh, thắng thua.",
-      "Bot biết tìm chỗ núp, đi vòng đánh sườn và đổi người giữ A.",
-      "V11: Thử đồng bộ 2 cửa sổ TCP cùng máy (script khớp 1203 nhịp, chưa phải LAN)."
+      "Chọn Bunny (Bứt tốc +85%) hoặc gấu trúc Trúc (Khiên tre 50) với phím F.",
+      "V12–13: Phòng LAN 2v2, tự nối lại, giảm trễ P2 (chưa thử 2 máy thật).",
+      "Bot Mây và Bông biết núp, đánh sườn, tranh A và tự dùng chiêu."
     ],
-    "question": "Khi Kiwi báo đánh sườn, bạn giữ A hay đi cùng?",
+    "question": "Bạn thích chạy nhanh kiểu Bunny hay bật khiên tre giữ A như Trúc?",
     "video": null,
     "extra": {
-      "image": "day-02-v11.webp",
+      "image": "day-02-v14-dual.webp",
       "width": 1920,
       "height": 604,
-      "alt": "Hai cửa sổ đồng bộ V11 ở nhịp 0052: bên trái P1 Bunny máy chủ cùng Kiwi tiến vào A, bên phải P2 Ruby máy khách giữ vòng A",
-      "caption": "V11 · Ảnh chụp từ script chạy hai cửa sổ cục bộ (P1 Bunny máy chủ, P2 Ruby máy khách, TCP cùng máy — chưa phải LAN)."
+      "alt": "Hai góc nhìn V14 lúc 00:35 đang tranh chấp điểm A: bên trái P1 Bunny dùng Bứt tốc, bên phải P2 gấu trúc Trúc bật Khiên tre đối mặt Mây",
+      "caption": "V14 · Ảnh chụp từ hai cửa sổ game chạy kịch bản trên cùng máy (P1 Bunny, P2 Trúc, LAN TCP — chưa thử 2 máy thật)."
     }
   }
 ]
