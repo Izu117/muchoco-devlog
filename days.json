@@ -2,15 +2,19 @@
   {
     "day": 1,
     "date": "2026-12-17",
-    "version": "Cảng 01",
-    "title": "Cho Bunny chạy thử quanh cảng",
+    "version": "Harbor 01",
+    "heroCaption": "Early prototype · Courtyard sightline test",
+    "title": "Bunny goes for a first run",
+    "summary": "First day. One small harbor, one rabbit, and a camera sitting over the rabbit's shoulder. I just wanted to see if running around felt right.",
     "image": "day-01.webp",
-    "alt": "Sân cảng nhìn từ sau vai Bunny",
+    "width": 1280,
+    "height": 720,
+    "alt": "Harbor courtyard seen from behind Bunny's shoulder with capture point A at center",
     "changes": [
-      "Dựng sân cảng rồi thử đặt camera sau vai Bunny.",
-      "Đặt điểm A ngay giữa sân."
+      "Built a small harbor courtyard and put the camera behind Bunny.",
+      "Put capture point A right in the middle."
     ],
-    "question": "Mới nhìn vào có thấy ngay điểm A không?",
+    "question": "Do you spot point A right away?",
     "video": null
   },
   {
@@ -18,100 +22,116 @@
     "date": "2026-12-18",
     "version": "V02–V30 → U02",
     "heroVersion": "V28",
-    "title": "Chiều nay mình bê cả game sang Unity luôn",
-    "summary": "Sáng nay vẫn còn cái sân bé tí với mỗi điểm A. Làm một hồi lên tận V30 bên Godot, đủ 10 đứa tranh nhau 3 điểm, chiều lại có thêm bản Unity U02.",
+    "heroCaption": "Build V28 · Early Vietnamese UI build",
+    "title": "I moved the whole game to Unity in one afternoon",
+    "summary": "This morning it was still a tiny yard with one capture point. By noon there were 10 fighters over 3 points. By evening the whole thing was running in Unity.",
     "image": "d02-hero-v28.webp",
     "width": 1280,
     "height": 720,
-    "alt": "Cảng Sóng bản V28 với A ở Kho đồ, B ở giữa và C ở Cầu tàu. Cú Mây bên trái, Bunny sáng vàng với F+X ×2 ở giữa, gấu trúc Mật bên phải. Phía trên là bảng 5v5 và cảnh báo vàng Địch gần chuông B · 20 m.",
+    "alt": "Wave Harbor in build V28 showing points A, B, and C, owl Mây on the left, glowing Bunny in the center, and panda Trúc on the right (early Vietnamese UI build)",
     "highlights": [
       {
         "id": "cang-song",
         "version": "V15–V22",
-        "label": "Cảng Sóng",
-        "title": "Cái sân cũ chật quá rồi",
-        "text": "Đang 2v2 tranh mỗi điểm A, mình tăng lên 5v5 rồi làm hẳn cái cảng mới tên Cảng Sóng. Giờ có cả A, B, C, có dốc leo lên mái nhà, hết hiệp thì đổi sân. Trong clip V22 anh em để ý mấy dòng đồng đội báo giữ điểm với gọi nhau tiến vào C nhé.",
+        "label": "Wave Harbor",
+        "title": "The old yard got too small",
+        "text": "We were fighting 2v2 over a single point, so I went to 5v5 and built a bigger map: Wave Harbor (Cảng Sóng). In the clip, watch your bot teammates call out holds and pushes onto C.",
+        "bullets": [
+          "Three points to fight over, with ramps up to the roofs.",
+          "Teams swap sides at half-time."
+        ],
         "video": "d02-cang-song-v22.mp4",
         "poster": "d02-cang-song-v22-poster.webp",
         "width": 854,
         "height": 480,
-        "alt": "Một trận 5v5 trên Cảng Sóng bản V22 với ba điểm A, B, C và đường dốc lên mái nhà."
+        "mediaNote": "Early Vietnamese UI build · V22",
+        "alt": "A 5v5 match on Wave Harbor in build V22 with points A, B, and C and roof ramps"
       },
       {
         "id": "may-chuong",
         "version": "V14 · V22 · V28",
-        "label": "Trúc và Mây",
-        "title": "Nhìn gần mới thấy Mây đáng yêu thật",
-        "text": "Tấm cận mặt cú Mây này mình chụp ở V22. Gấu trúc Trúc có Khiên tre đỡ đạn, giờ được 30 giáp, còn Mây đặt Chuông gió, địch đến gần là chuông reo. Đến V28 chuông còn báo đủ 8 hướng, có cả chữ SAU LƯNG, anh em nhìn cái chuông vàng ở ảnh đầu bài ấy.",
+        "label": "Trúc & Mây",
+        "title": "Mây is even cuter up close",
+        "text": "I took this one of Mây the owl between tests. Mây drops wind chimes that ring when an enemy sneaks close, even from behind you. Trúc the panda brings a bamboo shield.",
         "image": "d02-may-v22.webp",
         "width": 1280,
         "height": 720,
-        "alt": "Cận cảnh khuôn mặt cú Mây ở Cảng Sóng bản V22."
+        "mediaNote": "Build V22 · Character close-up",
+        "alt": "Close-up of Mây the owl's face on Wave Harbor in build V22"
       },
       {
         "id": "bung-no",
         "version": "V24–V25 · V28",
-        "label": "Bunny Bùng nổ",
-        "title": "Thử bấm cả F lẫn X xem sao",
-        "text": "Clip V25 đây, Bunny có nội tại Bẻ lái giữa không trung, F Bứt tốc và X Bùng nổ. Sang V28, X mở sau 12 giây, dùng xong hồi 20 giây, bật cùng F thì chạy nhanh gấp đôi, mình đo được 9,8 m/s. Mặc định chỉ Bunny nhảy đôi, lên được 2,69 m, thích thì bật cho cả hội ở sảnh.",
+        "label": "Bunny Overdrive",
+        "title": "Press F and X together",
+        "text": "F is Sprint, X is Overdrive. Use both and Bunny runs about twice as fast, and you can still steer in mid-air.",
+        "bullets": [
+          "Overdrive unlocks 12 seconds into the round.",
+          "Only Bunny can double jump by default, but the lobby can turn it on for everyone."
+        ],
         "video": "d02-bung-no-v25.mp4",
         "poster": "d02-bung-no-v25-poster.webp",
         "width": 854,
         "height": 480,
-        "alt": "Bunny bật Bùng nổ rồi lao về phía trước trong bản V25."
+        "mediaNote": "Early Vietnamese UI build · V25",
+        "alt": "Bunny triggering Overdrive and dashing forward in build V25"
       },
       {
         "id": "lan-v30",
         "version": "V12–V13 · V30",
-        "label": "Phòng LAN",
-        "title": "Cả hai cùng thích Bunny thì sao?",
-        "text": "V30 cho P1 và P2 thoải mái chọn Bunny, Trúc hoặc Mây, trùng nhau cũng được, đổi sân vẫn giữ nguyên. Phòng LAN 5v5 tạo và vào qua mạng nội bộ, rớt mạng vào lại được, có dự đoán di chuyển cho P2 đỡ trễ. Mình mới mở hai cửa sổ nối nội bộ trên cùng một máy (loopback) để thử, chưa thử trên hai máy riêng.",
+        "label": "LAN Lobby",
+        "title": "What if we both want Bunny?",
+        "text": "Then you both get Bunny. Pick any hero, duplicates included, and you keep your pick after the side swap.",
+        "caveat": "I only tested this with two windows on one PC, not on two real machines yet.",
         "image": "d02-lan-v30.webp",
         "width": 800,
         "height": 450,
-        "alt": "Sảnh LAN bản V30 với hai cột chọn Bunny, Trúc hoặc Mây cho P1 và P2."
+        "mediaNote": "Early Vietnamese UI build · V30 lobby",
+        "alt": "LAN lobby in build V30 with character selection columns for P1 and P2"
       },
       {
         "id": "unity-u02",
         "version": "U01–U02",
-        "label": "Sang Unity",
-        "title": "Rồi chiều mình mở Unity lên",
-        "text": "Mình bê cả game sang Unity vì muốn sau này chơi 5v5 ngon trên điện thoại, nhắm iPhone 12 trước. Clip ghép hai trận riêng chạy cùng đường mở màn, bên trái Godot V30, bên phải Unity U02. U02 mới chạy trên Windows, chưa thử trên hai máy riêng hay điện thoại. Còn ba lỗi nhỏ chờ sửa: HUD ghi nhầm tên người hỗ trợ ở hiệp 1 và 4, chấm báo lượt nhảy bên khách có thể lệch nếu bật/tắt nhảy đôi khác chủ phòng, tâm ngắm hơi chìm vào biển B.",
+        "label": "Unity Port",
+        "title": "Then I opened Unity",
+        "text": "I want this to play well on phones one day, so I moved the game over. Left is the old version, right is Unity on the same opening route.",
+        "caveat": "Windows only for now. The assist name is sometimes wrong, the jump dots can drift for the guest, and the crosshair gets lost against the B sign.",
         "video": "d02-unity-u02.mp4",
         "poster": "d02-unity-u02-poster.webp",
         "width": 1200,
         "height": 426,
-        "wide": true,
-        "alt": "Godot V30 bên trái và Unity U02 bên phải. Hai trận riêng, cùng một đường chạy lúc bắt đầu trận."
+        "featured": true,
+        "mediaNote": "Separate runs · Godot V30 vs. Unity U02",
+        "alt": "Side-by-side comparison of Godot V30 on the left and Unity U02 on the right running the same opening path"
       }
     ],
     "minor": [
       {
         "version": "V02–V10",
-        "text": "Gắn xương cho Bunny, chỉnh dáng chạy, cho vừa chạy vừa thay đạn rồi thử 2v2 với bot quanh A."
+        "text": "Bunny got a proper run, can reload while moving, and fought the first 2v2 bot matches."
       },
       {
         "version": "V11–V13",
-        "text": "Lần đầu đồng bộ qua TCP trên cùng máy, làm phòng LAN, vào lại khi rớt mạng và dự đoán bước chạy của P2."
+        "text": "First LAN lobby. If you drop out, you can come back in."
       },
       {
         "version": "V14–V15",
-        "text": "Thêm gấu trúc Trúc, cho mỗi đứa một chiêu ở phím F rồi tăng từ 2v2 lên 5v5."
+        "text": "Trúc the panda joined, every hero got an F ability, and matches grew from 2v2 to 5v5."
       },
       {
         "version": "V16–V21",
-        "text": "Dựng Cảng Sóng với A, B, C, thêm đổi sân, gọi đồng đội tới giúp và sửa lỗi rê chuột lúc bắn."
+        "text": "Built Wave Harbor with three points, side swaps at half-time, and bot callouts."
       },
       {
         "version": "V23–V29",
-        "text": "Thử cân bằng, thêm Bẻ lái, X Bùng nổ, chuông báo 8 hướng, chỉnh cách bot nhìn, hỗ trợ và chọn góc bắn."
+        "text": "Ability balance, Overdrive, and bots that see you a bit more fairly."
       },
       {
         "version": "U01–U02",
-        "text": "Chuyển phần lõi sang Unity, sửa chữ bị ngược ở B và trên mái, đưa HUD với vệt Bứt tốc trở lại."
+        "text": "Moved the core game to Unity and brought back the HUD and sprint trail."
       }
     ],
-    "question": "Anh em có ai rảnh mang máy qua thử LAN với mình một trận không?",
+    "question": "Anyone want to bring a laptop over and try a real LAN match with me?",
     "video": null
   },
   {
@@ -119,100 +139,426 @@
     "date": "2026-12-19",
     "version": "U03–U11",
     "heroVersion": "U11",
-    "title": "Bắn trúng rồi, được bao nhiêu đam?",
-    "summary": "Chiều qua mới tới U02, tối mình làm một mạch tới U11 luôn. Hôm nay mình gom lại kể riêng cho anh em, để nguyên bài hôm qua. Mình chuyển hẳn sang Unity 6.3 LTS vì muốn làm game cho điện thoại với làm cho nhanh hơn, còn chạy trên điện thoại thật thế nào thì mình chưa đo.",
+    "heroCaption": "Build U11 · Early Vietnamese UI build",
+    "title": "Okay, it hit. But how much did it hurt?",
+    "summary": "I kept going for one long evening. Today is all about shooting: seeing where bullets go, knowing when you hit, and knowing how much it hurt.",
     "image": "d03-hero-u11.webp",
     "width": 1280,
     "height": 720,
-    "alt": "Bunny đứng gần điểm B ở Cảng Sóng bản Unity U11, bắn trúng gấu trúc đỏ hiện số đam 25. Phía trên mỗi đội có 5 chấm, bên dưới có E BỨT TỐC và Q BÙNG NỔ, cạnh điểm B có dấu P2 · 27 m · Đã đánh dấu.",
+    "alt": "Bunny near point B on Wave Harbor in Unity U11 hitting a red panda for 25 damage (early Vietnamese UI build)",
     "highlights": [
       {
         "id": "u11-chien-dau",
         "version": "U11",
-        "label": "Tia đạn",
-        "title": "Giờ nhìn rõ đạn bay đi đâu rồi",
-        "text": "Anh em để ý cái vệt sáng mảnh giữa tia đạn ấy, bắn vào đâu là chỗ đấy tóe ra mấy tia lửa nhỏ. Mình còn tự chế cả tiếng súng, 6 kiểu nghe gần với 6 kiểu nghe xa, đứng sau vật cản nghe cũng khác. Vẫn hơi giống súng điện tử, chưa phải tiếng súng thu thật đâu, mà clip ở đây lại không có tiếng. Riêng chỗ B mình thấy dấu ping với mấy dòng báo chiếm điểm vẫn hơi rối.",
+        "label": "Combat & VFX",
+        "title": "Now you can see where your bullets go",
+        "text": "Every shot leaves a thin bright line and throws sparks where it lands. I also made the gun sounds myself, and they change when you are far away or behind cover.",
+        "caveat": "The clip has no sound. The guns still sound a bit like a toy, and point B gets messy when pings and capture text pile up.",
         "video": "d03-u11-combat.mp4",
         "poster": "d03-u11-combat-poster.webp",
         "width": 854,
         "height": 480,
-        "alt": "Bunny bắn ở Cảng Sóng bản U11, tia đạn có lõi sáng mảnh và tia lửa nhỏ bật ra ở chỗ đạn chạm vào."
+        "mediaNote": "Early Vietnamese UI build · U11 · Muted clip",
+        "alt": "Bunny firing on Wave Harbor in U11 showing bright tracer cores and sparks at impact points"
       },
       {
         "id": "u11-hit-so-dam",
         "version": "U10 · U11",
-        "label": "Số đam",
-        "title": "25, 50, 75… đến 130 là nằm",
-        "text": "Bắn trúng viên nào là hiện dấu X đỏ viên đấy, còn số đam thì mình cộng dồn theo từng loạt. Anh em nhìn 4 hình này nhé, 25 xanh lơ là mới trúng giáp, sang 50 với 75 màu trắng là đã ăn vào máu rồi. Hết 30 giáp với 100 máu là vừa tròn 130, số nhảy sang màu vàng báo KO. Thanh máu với giáp trên đầu địch mờ đi sau khoảng 0,72 giây, chạy khuất tường là mất ngay.",
+        "label": "Damage Numbers",
+        "title": "25, 50, 75... and at 130 they drop",
+        "text": "Each hit shows a red X, and the damage adds up as you keep shooting. Run behind a wall and your health bar disappears for the enemy right away.",
+        "bullets": [
+          "Blue number: you are still chewing through armor.",
+          "White: now it hurts. Gold: they are down."
+        ],
         "image": "d03-u11-hits.webp",
         "width": 944,
         "height": 712,
-        "alt": "Bốn khung hình bắn trúng địch với dấu X đỏ và số đam cộng dồn từ 25 xanh lơ sang 50 trắng, 75 trắng rồi 130 vàng khi hạ gục."
+        "mediaNote": "Build U11 · 4-frame sequence",
+        "alt": "Four combat frames showing red X hitmarkers and stacked damage climbing from cyan 25 to white 50, white 75, and gold 130 on KO"
       },
       {
         "id": "u10-ads",
         "version": "U10",
-        "label": "Ngắm bắn",
-        "title": "Để mình tua chậm cho anh em xem",
-        "text": "Clip này mình cho chạy chậm còn 0,25×. Lúc ngắm, mấy vạch thu vào quanh cái chấm ở giữa, bóp cò thì mở ra một chút, riêng cái chấm vẫn đứng yên. Trước máy bên bắn nhìn tổng máu với giáp tụt đi xung quanh để đoán tiếng giáp, hai đứa cùng bắn một con là dễ nhầm lắm. Từ U10 mình để máy chủ tính luôn từng viên ăn bao nhiêu giáp, bao nhiêu máu rồi báo về qua MCH5.",
+        "label": "Aim Down Sights",
+        "title": "Let me slow that down for you",
+        "text": "This clip runs at quarter speed. The lines close in when you aim and open up a little when you fire, but the dot in the middle never moves.",
         "video": "d03-u10-ads.mp4",
         "poster": "d03-u10-ads-poster.webp",
         "width": 854,
         "height": 480,
-        "alt": "Cảnh ngắm bắn U10 quay chậm 0,25×, các vạch tâm ngắm thu vào quanh chấm giữa cố định rồi mở nhẹ khi bắn."
+        "mediaNote": "Early Vietnamese UI build · 0.25× slow motion",
+        "alt": "Slow-motion U10 aiming clip with reticle ticks tightening around a fixed center dot"
       },
       {
         "id": "u03-u04-ping",
         "version": "U03–U04",
-        "label": "Gọi đồng đội",
-        "title": "Bunny chỉ chỗ, bên Mây có thấy không?",
-        "text": "Có đấy, anh em nhìn hai ô bên Mây ấy. Bấm G hoặc chuột giữa để đánh dấu, chơi cảm ứng thì bấm PING. Mỗi đội có một dấu, hiện 5 giây, chờ 2 giây là đánh dấu lại được. Bot gần đấy cũng có thể quay sang ghé qua tối đa 2,4 giây. U04 mình thêm luôn mục Cùng đội khi mở phòng LAN, mặc định vẫn là Đối đầu. À, trước đó ở U03 mình đã sửa hết 3 lỗi của U02, từ tên người hỗ trợ ở hiệp 1 và 4, chấm nhảy bên khách khi bật tắt nhảy đôi đến cái tâm ngắm chìm nghỉm vào biển B, giờ có viền trắng rồi. Bảng đội cũng gọn lại còn 5 chấm mỗi bên. Còn anh em nào nhớ F với X hôm qua thì từ U03.1 đổi rồi nhé, R nạp đạn, E dùng kỹ năng, Q chiêu cuối của Bunny.",
+        "label": "Team Pings",
+        "title": "Bunny points. Can Mây see it?",
+        "text": "Yes! Look at the two panes on the right. Press G, middle-click, or tap PING and your whole team sees the spot for 5 seconds. Nearby bots may even go check it out.",
         "image": "d03-u04-ping.webp",
         "width": 1280,
         "height": 780,
-        "alt": "Bốn ô chụp hai phía trong phòng LAN, P1 cầm Bunny đánh dấu vị trí và P2 cầm Mây nhận được dấu của Bunny."
+        "mediaNote": "Early Vietnamese UI build · 4-pane LAN view",
+        "alt": "Four-pane LAN screenshot showing P1 Bunny placing a ping and P2 Mây receiving the marker"
       },
       {
         "id": "u11-lan-mch6",
         "version": "U04 · U09 · U11",
-        "label": "Thử LAN",
-        "title": "Hai bên đều chọn Trúc, thử bắn nhau xem",
-        "text": "Bên trái với bên phải là hai cửa sổ chủ phòng và khách, đầu trận cả hai cùng cầm Trúc nhưng khác đội. Từ U05 đến U09 mình chỉnh lại cho điểm B bớt nghiêng về đội xanh, sửa cách bot ngắm lên xuống, bám đứa chạy ngang với ló ra ở góc tường. Đồng đội trong vòng 15 m dính đạn thì bot còn biết bắn yểm trợ, mình giữ U09 làm mốc cho đám bot. Sang U11 mình đổi sang MCH6 nên không vào chung phòng với U10 được nữa. Mình thử 4 hiệp với 8 bot, 2 hiệp đối đầu, 2 hiệp cùng đội, hai bên khớp cả 6.370 trạng thái. Nhưng vẫn mới là hai cửa sổ nối nội bộ trên cùng một máy (loopback) thôi anh em ạ, chưa thử hai máy riêng, Wi-Fi hay điện thoại thật.",
+        "label": "LAN Sync & Bots",
+        "title": "Two pandas, one fight",
+        "text": "Host on one side, guest on the other, and both picked Trúc. I spent most of the day on the bots here, so they aim, chase, and cover each other better.",
+        "caveat": "Still two windows on one PC. No real Wi-Fi match and no phone test yet.",
         "video": "d03-u11-lan.mp4",
         "poster": "d03-u11-lan-poster.webp",
         "width": 1200,
         "height": 338,
-        "wide": true,
-        "alt": "Hai cửa sổ U11 đặt cạnh nhau trên cùng một máy, chủ phòng và khách đều cầm Trúc ở hai đội đối đầu lúc bắt đầu hiệp."
+        "featured": true,
+        "technical": true,
+        "mediaNote": "Early Vietnamese UI build · Loopback host & client",
+        "alt": "Side-by-side U11 host and client windows both playing Trúc on opposite teams at round start"
       }
     ],
     "minor": [
       {
         "version": "U03",
-        "text": "Sửa hết 3 lỗi hiển thị của U02, thu bảng đội lại còn 5 chấm mỗi bên. Mình sửa luôn chỗ bot hay mắc kẹt trên cái khối giữa điểm B."
+        "text": "Fixed the three Unity bugs from Day 2 and freed bots that got stuck near point B."
       },
       {
         "version": "U03.1",
-        "text": "Trên PC giờ R nạp đạn, E dùng kỹ năng, Q bật chiêu cuối, bỏ F với X. Mình cũng chỉnh lại để đỡ bấm nhầm thoát trận."
+        "text": "New keys: R to reload, E for ability, Q for ultimate."
       },
       {
         "version": "U04",
-        "text": "Bấm G, chuột giữa hoặc nút PING để chỉ chỗ cho đồng đội. Mở phòng LAN thì được chọn Cùng đội hoặc Đối đầu."
+        "text": "Team pings, plus a LAN option to play on the same team."
       },
       {
-        "version": "U05–U06",
-        "text": "Chỉnh cách bot giữ điểm, ngắm đứa đứng cao hơn hoặc thấp hơn, bám đứa chạy ngang với ló lại ở cùng một góc."
-      },
-      {
-        "version": "U07–U09",
-        "text": "Mình xếp lại chỗ xuất phát hai bên cho đối xứng hơn, chỉnh đội hình bọc sườn. Bot cũng biết bắn yểm trợ khi đồng đội gần đấy ăn đạn."
+        "version": "U05–U09",
+        "text": "Bots aim up and down better, track runners, peek corners, and cover teammates within 15 m."
       },
       {
         "version": "U10–U11",
-        "text": "Chốt cách ngắm ADS, để máy chủ báo đam từng viên qua MCH5 rồi MCH6. Thêm tia đạn, tia lửa, dấu X đỏ, số đam cộng dồn với tiếng súng mình tự chế."
+        "text": "New aim feel, bullet trails, sparks, hit markers, and the first gun sounds."
+      },
+      {
+        "version": "LAN test",
+        "text": "4 rounds with 8 bots. Both windows agreed on all 6,370 game states we compared."
       }
     ],
-    "question": "Anh em nhìn cái X đỏ với số đam nhảy lên thế này có thấy rối mắt không?",
+    "question": "Do the red X and the damage numbers help you, or is it too much on screen?",
+    "video": null
+  },
+  {
+    "day": 4,
+    "date": "2026-12-20",
+    "version": "P1–P5A",
+    "heroVersion": "P5A",
+    "heroCaption": "Build P5A · Early Vietnamese UI build",
+    "title": "The sun is out at the harbor",
+    "summary": "Yesterday it was all grey boxes and stand-in dolls. Today there is sun, sea, three real heroes, an ultimate for each of them, and four guns to pick from.",
+    "image": "d04-hero-p5a.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "High overview of Sunny Harbor in build P5A with blue sea, small islands, port cranes, and capture gates A, B, and C",
+    "highlights": [
+      {
+        "id": "p5a-cang-nang",
+        "version": "P5A",
+        "label": "Sunny Harbor",
+        "title": "From grey boxes to sea and sunshine",
+        "text": "I built Sunny Harbor (Cảng Nắng) right on top of the old grey map, so every path and angle you know still works. There are piers, cranes, and little islands out in the water.",
+        "caveat": "Shapes and lighting are still very simple, and some narrow lanes are too dark.",
+        "video": "d04-p5a-harbor.mp4",
+        "poster": "d04-p5a-harbor-poster.webp",
+        "width": 854,
+        "height": 480,
+        "mediaNote": "Early Vietnamese UI build · P5A flythrough",
+        "alt": "Sunny Harbor P5A clip sweeping from above down to Trúc's Bamboo Wall and Mây's scan silhouette"
+      },
+      {
+        "id": "p4b-ba-tuong-chibi",
+        "version": "P4B · P4B.1",
+        "label": "Chibi Heroes",
+        "title": "Goodbye, stand-in dolls",
+        "text": "Bunny, Trúc, and Mây finally have their own 3D models. At first their shoulders shook when standing still and their heels sank into the floor. Both are fixed now.",
+        "image": "d04-p4b-heroes.webp",
+        "width": 1200,
+        "height": 480,
+        "mediaNote": "Build P4B.1 · Blue team trio",
+        "alt": "Three blue-team chibi heroes standing together: Bunny, panda Trúc, and owl Mây in an orange scarf"
+      },
+      {
+        "id": "p4c-chieu-cuoi",
+        "version": "P4C",
+        "label": "Q Ultimates",
+        "title": "Everybody gets an ultimate",
+        "text": "Press Q and see what happens.",
+        "bullets": [
+          "Bunny goes into Overdrive and rushes in.",
+          "Trúc puts up a bamboo wall that really stops bullets.",
+          "Mây sends out a paper bird that finds enemies."
+        ],
+        "video": "d04-p4c-abilities.mp4",
+        "poster": "d04-p4c-abilities-poster.webp",
+        "width": 854,
+        "height": 480,
+        "mediaNote": "Early Vietnamese UI build · P4C ultimates",
+        "alt": "Build P4C clip demonstrating Bunny Overdrive, Trúc Bamboo Wall, and Mây Paper Bird"
+      },
+      {
+        "id": "p4d-bon-sung",
+        "version": "P4D",
+        "label": "4 Weapons",
+        "title": "Four guns, pick your favorite",
+        "text": "Gull is the all-round rifle, Anchor the shotgun, Fish the fast one, and Light the sniper. Choose in the lobby, or swap with F1 to F4 while testing.",
+        "video": "d04-p4d-weapons.mp4",
+        "poster": "d04-p4d-weapons-poster.webp",
+        "width": 854,
+        "height": 480,
+        "mediaNote": "Early Vietnamese UI build · P4D weapons",
+        "alt": "Sped-up P4D clip firing Gull, Anchor, Fish, and Light around point B"
+      },
+      {
+        "id": "p5a-so-sanh",
+        "version": "P3A.2–P5A",
+        "label": "Before & After",
+        "title": "Same map, different world",
+        "text": "Grey version on the left, Sunny Harbor on the right. Every piece of cover is in exactly the same place.",
+        "caveat": "Windows only so far. I have not tried two real PCs or checked how it runs on a phone.",
+        "image": "d04-p5a-compare.webp",
+        "width": 1200,
+        "height": 389,
+        "featured": true,
+        "mediaNote": "P4D greybox (left) vs. P5A Sunny Harbor (right)",
+        "alt": "Overhead comparison of P4D greybox on the left and P5A Sunny Harbor on the right"
+      }
+    ],
+    "minor": [
+      {
+        "version": "P1–P2",
+        "text": "Smoother animation for all 10 fighters, and lighter effects."
+      },
+      {
+        "version": "P3A",
+        "text": "Tightened the map so you reach the fight sooner. Hold 2 of the 3 points to win."
+      },
+      {
+        "version": "P3B",
+        "text": "Enemy wind chimes are now properly hidden from you."
+      },
+      {
+        "version": "P4A",
+        "text": "Threw out over 18 MB of old files."
+      },
+      {
+        "version": "P4B",
+        "text": "All 10 fighters and their guns are much lighter to draw, down from 90 pieces to 20."
+      },
+      {
+        "version": "Bot test",
+        "text": "72 bot rounds on the new harbor: Blue won 33, Red won 39."
+      }
+    ],
+    "question": "Grey boxes or sunny harbor: which one is easier for you to read in a fight?",
+    "video": null
+  },
+  {
+    "day": 5,
+    "date": "2026-12-21",
+    "version": "M1 → M2-v6",
+    "heroVersion": "M2-v6",
+    "heroCaption": "Build M2-v6 · Play Mode composite (4 angles)",
+    "title": "I put cannons in the harbor. For people.",
+    "summary": "I rebuilt the harbor map, opened it up to the water, and added new ways to fly across it. I also threw out some moves that never looked right.",
+    "image": "d05-hero-harbor-v4.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Four-angle Play Mode composite of Sunny Harbor v4 showing point A beside a Gold Bounce Pad, a Human Cannon arc peak, the +4.4 m Heaven balcony, and the cannon pier",
+    "highlights": [
+      {
+        "id": "m2-harbor-v4-bat-nhay",
+        "version": "M2-v5 · M2-v6",
+        "label": "Map & Mechanics",
+        "title": "Less dead space, more flying",
+        "text": "Some corners of the old map did nothing, so I turned them into open water. Now you can fly over it.",
+        "bullets": [
+          "Two Human Cannons, one per team, shoot you across the side of the map.",
+          "Two gold bounce pads, open to anyone, throw you up to the high balcony we call Heaven.",
+          "Playtest feedback was that Heaven, with only one way in, was too easy to camp. That is why the pads are there."
+        ],
+        "image": "d05-topdown-v4.webp",
+        "width": 1160,
+        "height": 920,
+        "featured": true,
+        "mediaNote": "Build M2-v6 · Top-down layout diagram",
+        "alt": "Top-down layout of Sunny Harbor v4 highlighting 448 m² of open water, blue and red Human Cannon arcs, and two neutral Gold Bounce Pads near A and C"
+      },
+      {
+        "id": "m1-m2-kiem-3d",
+        "version": "M1 · M2-v6",
+        "label": "Aim Parity & 3D Sweep",
+        "title": "If a move looks broken, cut it",
+        "text": "Crouching, crawling through vents, and climbing ledges kept twisting the characters, so I took them out. Aiming is simpler too: bullets go where the crosshair points, whether you aim down sights or not.",
+        "caveat": "Windows only so far. No phone test and no match on two real PCs yet.",
+        "image": "d05-sheet-10tiles.webp",
+        "width": 1280,
+        "height": 400,
+        "technical": true,
+        "mediaNote": "Play Mode verification · 10 tightest third-person camera angles",
+        "alt": "Ten-tile Play Mode verification sheet captured from the third-person camera across Sunny Harbor v4, including the tightest swept angles"
+      }
+    ],
+    "minor": [
+      {
+        "version": "Aim",
+        "text": "Bullets now land where your crosshair points, tested from 3 to 60 m."
+      },
+      {
+        "version": "Sound",
+        "text": "Press M to mute."
+      },
+      {
+        "version": "Map",
+        "text": "Landmarks stand a little taller so you can find your way. The roofs are closed, so nobody can hide up there."
+      },
+      {
+        "version": "Checks",
+        "text": "Every build now looks through the map from 23,976 camera angles to catch broken spots."
+      },
+      {
+        "version": "Next",
+        "text": "Better recoil, a different sound for each gun, and new skills for Trúc and Mây."
+      }
+    ],
+    "question": "Cannon or bounce pad: which one would you jump into first?",
+    "video": null
+  },
+  {
+    "day": 6,
+    "date": "2026-12-23",
+    "version": "VS1–VS8",
+    "heroVersion": "VS8",
+    "heroCaption": "Build VS8 · One of these foxes is fake",
+    "title": "Which fox is real?",
+    "summary": "I put 5v5 aside for now to build 1v1 duels. The goal is simple: when a match ends, you should want to hit rematch right away.",
+    "image": "d06-hero-vs8.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Seen from behind Tiger: two identical foxes with red scarves run side by side across the grey duel arena",
+    "highlights": [
+      {
+        "id": "vs2-dau-1v1",
+        "version": "VS2–VS8",
+        "label": "1v1 Duel",
+        "title": "One small arena, nowhere to hide",
+        "text": "Two pits in the middle, open edges all around, first to three rounds. Run away and the bot comes after you. Two bots are playing in this clip, and it does not end well for the fox.",
+        "caveat": "The arena is plain grey blocks on purpose. It has to be fun before I make it pretty.",
+        "video": "d06-duel-vs8.mp4",
+        "poster": "d06-duel-vs8-poster.webp",
+        "width": 854,
+        "height": 480,
+        "mediaNote": "Build VS8 · Bot match, recorded at 10 frames per second",
+        "alt": "Fox fights a Bunny bot around a yellow-edged pit until Bunny lands the knockout"
+      },
+      {
+        "id": "vs8-cao",
+        "version": "VS8",
+        "label": "Fox",
+        "title": "Two foxes. Shoot the right one.",
+        "text": "Press E and Fox splits in two. The copy runs, jumps, and shoots when you do, and your enemy has to guess.",
+        "bullets": [
+          "Land six quick hits and the enemy catches fire.",
+          "Aim at a burning enemy and press F to appear right behind them.",
+          "Shoot the fake one and Fox gets to see where you are."
+        ],
+        "caveat": "A sharp eye can still catch the fake, especially when they jump. I am working on it.",
+        "image": "d06-fox-blink-vs8.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build VS8 · Fox blinks behind a Tiger",
+        "alt": "Fox appears right behind a red-team Tiger after a blink"
+      },
+      {
+        "id": "vs7-tho",
+        "version": "VS7",
+        "label": "Bunny",
+        "title": "Bunny learned to kick",
+        "text": "Bunny is all about moving now. Kick someone into a pit, kick off a wall, or land on their head and bounce.",
+        "bullets": [
+          "Press E to run fast, then E again to launch where you are looking.",
+          "Q makes your bullets burst. Shoot the floor and you fly."
+        ],
+        "image": "d06-bunny-kick-vs8.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build VS8 · Bunny kicks Fox away",
+        "alt": "Bunny, faded so the target stays visible, kicks a red-team Fox in a burst of light"
+      },
+      {
+        "id": "vs6-ho",
+        "version": "VS6",
+        "label": "Tiger",
+        "title": "Six rockets, and you steer them",
+        "text": "Tiger used to fire one big blast. Now it is six rockets in a row, and they follow your crosshair. If they hit you, you burn.",
+        "image": "d06-tiger-missiles-vs8.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build VS8 · Rockets landing on Fox",
+        "alt": "Seen from behind Tiger, rockets explode around a Fox who flashes white from the hit"
+      },
+      {
+        "id": "vs4-the-bai",
+        "version": "VS3–VS4",
+        "label": "Cards",
+        "title": "Lose a round, get a card",
+        "text": "You both pick one card at the start. After that, only the loser picks again, and cards stay until the match ends. So losing a round is not the end of the world.",
+        "bullets": [
+          "21 cards so far. Some belong to one hero, others work for anyone.",
+          "Hit and Run lets Tiger leap back in mid-air. Heavy Rounds push people around, which is great next to a pit."
+        ],
+        "image": "d06-cards-vs8.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build VS8 · Picking a card",
+        "alt": "Pick a Card screen with Runaway Fox, Heavy Rounds, and Twin Fox"
+      },
+      {
+        "id": "vs7-chon-tuong",
+        "version": "VS7",
+        "label": "Rematch",
+        "title": "Pick your fighter, pick your victim",
+        "text": "Choose Bunny, Fox, Tiger, or Croc, then choose who you want to fight. When it is over, rematch is one key away.",
+        "image": "d06-select-vs8.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build VS8 · Duel select screen",
+        "alt": "Duel select screen with Tiger chosen and Fox picked as the opponent"
+      }
+    ],
+    "minor": [
+      {
+        "version": "M4",
+        "text": "All 12 heroes now have their own 3D model and portrait. Four of them can duel so far."
+      },
+      {
+        "version": "VS3",
+        "text": "Croc now winds up for a moment before throwing the hook, so you can dodge it."
+      },
+      {
+        "version": "VS5.1",
+        "text": "Fixed three skills in 5v5: Tiger's missiles, Duck's Push Orb, and Owl's Eye."
+      },
+      {
+        "version": "VS6.1",
+        "text": "Tiger's rockets are easier to land on someone who is running."
+      },
+      {
+        "version": "Not tested yet",
+        "text": "Duels over LAN and on phones."
+      }
+    ],
+    "question": "So, which fox in the picture would you shoot?",
+    "download": "https://drive.google.com/file/d/13Gqx8rpu2CMn2yIsH7ZUuYgVqnxYf_b6/view?usp=sharing",
     "video": null
   }
 ]
