@@ -11,6 +11,7 @@
   var el = {
     stage: $('entry-stage'),
     layout: $('entry-layout'),
+    heroStage: $('hero-stage'),
     archive: $('archive-section'),
     archiveBtn: $('archive-btn'),
     archiveBtnCount: $('archive-btn-count'),
@@ -51,7 +52,6 @@
     changes: $('entry-changes'),
     tocAside: $('toc-aside'),
     tocNav: $('toc-nav'),
-    mobileJump: $('mobile-jump-nav'),
     hlSection: $('highlights-section'),
     hlCount: $('highlights-count'),
     hlList: $('highlights-list'),
@@ -61,10 +61,10 @@
     minorList: $('minor-list'),
     qBox: $('entry-question-box'),
     q: $('entry-question'),
+    home: $('home'), // absent on a cached older page
     copyBtn: $('copy-btn'),
     copyLabel: $('copy-label'),
     copyIcon: $('copy-icon'),
-    fxBtn: $('fx-btn') || document.createElement('button'), // a cached older page has no button
     copyStatus: $('copy-status'),
     video: $('video-link'),
     download: $('download-link'),
@@ -85,7 +85,6 @@
   var cards = [];
   var hlCards = [];
   var tocLinks = [];
-  var mobileJumpLinks = [];
   var galleryItems = [];
   var lbIndex = 0;
   var lbReqSeq = 0;
@@ -106,19 +105,9 @@
 
   /* ---------- helpers ---------- */
   var rootEl = document.documentElement;
-  var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  function savedFx() {
-    try { var v = window.localStorage.getItem('muchoco-fx'); return v === 'full' || v === 'lite' ? v : ''; } catch (e) { return ''; }
-  }
-  // The reader's own choice wins; otherwise follow the system motion setting.
-  function applyFx(mode) {
-    rootEl.dataset.fx = mode || savedFx() || (motionQuery && motionQuery.matches ? 'lite' : 'full');
-    var on = rootEl.dataset.fx === 'full';
-    el.fxBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    el.fxBtn.title = on ? 'Effects are on' : 'Effects are off';
-  }
+  // Effects are on for every visitor (Owner decision, 2026-12-25). ?fx=lite gives a still page, used by QA.
+  rootEl.dataset.fx = /[?&]fx=lite\b/.test(window.location.search) ? 'lite' : 'full';
   function reduceMotion() { return rootEl.dataset.fx !== 'full'; }
-  applyFx();
   function scrollBehavior() { return reduceMotion() ? 'auto' : 'smooth'; }
   function str(v) { return typeof v === 'string' ? v.trim() : ''; }
 
@@ -507,11 +496,9 @@
         { duration: 620, delay: 300 + i * 90, easing: EASE, fill: 'backwards' });
     });
     var curtain = [
-      el.heroFrame.animate([{ clipPath: 'inset(0 9% 100% 9% round 20px)' }, { clipPath: 'inset(0 0 0 0 round 20px)', offset: 0.8 }, { clipPath: 'inset(-70px -70px -90px -70px round 20px)' }],
+      el.heroFrame.animate([{ clipPath: 'inset(0 9% 100% 9% round 12px)' }, { clipPath: 'inset(0 0 0 0 round 12px)', offset: 0.8 }, { clipPath: 'inset(-70px -70px -90px -70px round 12px)' }],
         { duration: 1150, delay: 160, easing: EASE, fill: 'backwards' }),
-      el.heroImg.animate([{ transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 1350, delay: 160, easing: EASE, fill: 'backwards' }),
-      el.heroFrame.parentNode.animate([{ transform: 'translateY(120px) scale(0)' }, { transform: 'none' }],
-        { duration: 1200, delay: 220, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)', fill: 'backwards', pseudoElement: '::before' })
+      el.heroImg.animate([{ transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 1350, delay: 160, easing: EASE, fill: 'backwards' })
     ];
     curtain.forEach(function (a) { a.pause(); });
     Promise.race([el.heroImg.decode().catch(function () {}), new Promise(function (r) { setTimeout(r, 700); })])
@@ -650,12 +637,11 @@
 
   function setActiveToc(hlId) {
     tocLinks.forEach(function (item) {
-      if (item.id === hlId) item.el.setAttribute('aria-current', 'true');
-      else item.el.removeAttribute('aria-current');
-    });
-    mobileJumpLinks.forEach(function (item) {
-      if (item.id === hlId) item.el.setAttribute('aria-current', 'true');
-      else item.el.removeAttribute('aria-current');
+      if (item.id !== hlId) { item.el.removeAttribute('aria-current'); return; }
+      item.el.setAttribute('aria-current', 'true');
+      // Keep the active chapter in sight; this scrolls the strip only, never the page.
+      var a = item.el;
+      el.tocNav.scrollTo({ left: a.offsetLeft - el.tocNav.offsetLeft - (el.tocNav.clientWidth - a.offsetWidth) / 2, behavior: scrollBehavior() });
     });
   }
 
@@ -693,7 +679,6 @@
     v.muted = true;
     v.defaultMuted = true;
     v.setAttribute('muted', '');
-    v.loop = true;
     v.setAttribute('playsinline', '');
     v.playsInline = true;
     v.preload = 'metadata';
@@ -767,6 +752,7 @@
       v.hidden = true;
       if (videoObserver) videoObserver.unobserve(v);
       controls.hidden = true;
+      cover.hidden = true;
       hideLink(open);
       fillFallback(fb, h.alt, 'Clip unavailable right now');
       fb.hidden = false;
@@ -793,6 +779,7 @@
 
     scrubber.addEventListener('input', function () {
       scrubbing = true;
+      frame.dataset.playing = 'true';
       if (isFinite(v.duration) && v.duration > 0) {
         v.currentTime = (Number(scrubber.value) / 1000) * v.duration;
         updateTime();
@@ -800,7 +787,20 @@
     });
     scrubber.addEventListener('change', function () { scrubbing = false; updateTime(); });
 
-    frame.append(v, fb);
+    // Before the first play and again at the end, the clip rests on its cover instead of a random last frame.
+    var cover = node('div', 'clip-cover');
+    cover.setAttribute('aria-hidden', 'true');
+    if (poster) cover.style.backgroundImage = 'url("' + poster + '")';
+    var chip = node('span', 'clip-cover-play');
+    chip.appendChild(icon('play'));
+    cover.appendChild(chip);
+    v.addEventListener('play', function () { frame.dataset.playing = 'true'; });
+    v.addEventListener('ended', function () {
+      delete frame.dataset.playing;
+      playBtn.querySelector('.play-label').textContent = 'Replay clip';
+    });
+
+    frame.append(v, cover, fb);
     wrap.append(frame, controls, metaRow);
 
     if (!vsrc) fail();
@@ -864,13 +864,22 @@
     return wrap;
   }
 
+  // Stage colours. A chapter about one fighter takes that fighter's colour and picture; the rest take turns.
+  var DAY_TONES = ['orange', 'teal', 'blue', 'yellow'];
+  var HERO_TONES = { bunny: 'orange', fox: 'blue', tiger: 'teal', croc: 'yellow' };
+  var REST_TONES = ['yellow', 'paper', 'ink'];
+  function dayTone(e) { return DAY_TONES[(((e.day || 1) - 1) % 4 + 4) % 4]; }
+  function heroOf(h) { var k = h.label.toLowerCase(); return HERO_TONES.hasOwnProperty(k) ? k : ''; }
+
   function buildHighlight(e, h, token, videos) {
     var cls = 'hl-card';
-    if (h.featured) cls += ' hl-card--featured';
-    if (h.technical) cls += ' hl-card--technical';
+    var hero = heroOf(h);
+    if (h.width && h.height && h.width / h.height > 2.2) cls += ' hl-card--wide';
+    if (hero) cls += ' hl-card--hero';
     var card = node('section', cls);
     card.id = 'hl-' + h.id;
     card.dataset.hlId = h.id;
+    card.dataset.tone = hero ? HERO_TONES[hero] : REST_TONES[restCount++ % 3];
 
     // 1. Header FIRST (Title BEFORE meta & BEFORE media on both mobile & desktop)
     var head = node('div', 'hl-head');
@@ -928,19 +937,26 @@
     // 3. Clean Unobstructed Media
     var media = h.video ? buildVideoMedia(h, token, videos) : buildImageMedia(h, e.date + ':' + h.id);
 
-    card.append(head, body, media);
+    card.append(head, body);
+    if (hero) {
+      var cut = node('span', 'hl-hero');
+      cut.setAttribute('aria-hidden', 'true');
+      cut.style.backgroundImage = 'url("./home-' + hero + '.webp")';
+      card.appendChild(cut);
+    }
+    card.appendChild(media);
     hlCards.push({ id: h.id, card: card, title: title });
     return card;
   }
 
+  var restCount = 0;
   function buildHighlights(e, token) {
     hlCards = [];
+    restCount = dayTone(e) === 'yellow' ? 1 : 0;
     tocLinks = [];
-    mobileJumpLinks = [];
     var videos = [];
     var frag = document.createDocumentFragment();
     var tocFrag = document.createDocumentFragment();
-    var mobFrag = document.createDocumentFragment();
 
     e.highlights.forEach(function (h) {
       frag.appendChild(buildHighlight(e, h, token, videos));
@@ -948,30 +964,17 @@
       var href = '#' + e.date + '/' + h.id;
       var tLink = node('a', 'toc-link');
       tLink.href = href;
-      tLink.append(
-        node('span', 'toc-link-title', h.title),
-        node('span', 'toc-link-label', h.technical ? 'Under the Hood' : (h.label || h.version))
-      );
+      tLink.textContent = h.label || h.title;
       tLink.addEventListener('click', function (ev) {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
         if (window.location.hash === tLink.hash) { ev.preventDefault(); selectFromHash(); }
       });
       tocFrag.appendChild(tLink);
       tocLinks.push({ id: h.id, el: tLink });
-
-      var mLink = node('a', 'mobile-jump-pill', h.label || h.title);
-      mLink.href = href;
-      mLink.addEventListener('click', function (ev) {
-        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
-        if (window.location.hash === mLink.hash) { ev.preventDefault(); selectFromHash(); }
-      });
-      mobFrag.appendChild(mLink);
-      mobileJumpLinks.push({ id: h.id, el: mLink });
     });
 
     el.hlList.replaceChildren(frag);
     el.tocNav.replaceChildren(tocFrag);
-    el.mobileJump.replaceChildren(mobFrag);
 
     var hasHl = e.highlights.length > 0;
     var clips = e.highlights.filter(function (h) { return !!h.video; }).length;
@@ -979,7 +982,6 @@
       (clips ? ' · ' + clips + (clips === 1 ? ' clip' : ' clips') : '');
     el.hlSection.hidden = !hasHl;
     el.tocAside.hidden = !hasHl;
-    el.mobileJump.hidden = !hasHl;
     if (hasHl) el.layout.classList.remove('no-toc');
     else el.layout.classList.add('no-toc');
 
@@ -1108,6 +1110,13 @@
     el.topCounter.textContent = counterText;
     el.footerCounter.textContent = counterText;
     el.daySelect.value = String(i);
+    if (el.heroStage) el.heroStage.dataset.tone = dayTone(e);
+    [['footer-prev', older], ['footer-next', newer]].forEach(function (p) {
+      var t = $(p[0] + '-title');
+      if (!t) return;
+      t.textContent = p[1] ? p[1].title : '';
+      $(p[0] + '-btn').dataset.tone = p[1] ? dayTone(p[1]) : 'paper';
+    });
 
     cards.forEach(function (c, k) {
       if (k === i) c.link.setAttribute('aria-current', 'page');
@@ -1124,6 +1133,7 @@
       var li = node('li');
       var a = node('a', 'archive-card');
       a.href = '#' + e.date;
+      a.dataset.tone = dayTone(e);
 
       var frame = node('span', 'frame');
       var img = document.createElement('img');
@@ -1209,10 +1219,27 @@
   var target = -1;
   var navSeq = 0;
   var pickedFrame = null;
+  // The fighter stage sits above the latest entry, only when the address names no day.
+  // Following its links down into that entry keeps it in place, so the page never jumps.
+  function atHome() { return !!el.home && !el.home.hidden; }
+  function showHome(on) {
+    if (!el.home || el.home.hidden === !on) return false;
+    el.home.hidden = !on;
+    rootEl.toggleAttribute('data-home', on);
+    return true;
+  }
   function commit(idx, hlPart, jump) {
+    var raw = window.location.hash.replace(/^#/, '');
+    var top = raw === '' || raw === 'top';
+    var moved = showHome(top || (atHome() && idx === 0));
     if (idx !== current) render(idx);
     applyTarget(hlPart, jump);
-    if (pendingFocus) { pendingFocus = false; if (!hlPart) focusStage(jump); }
+    var focus = pendingFocus;
+    pendingFocus = false;
+    if (hlPart) return;
+    if (top && el.home) { if (focus || moved) window.scrollTo({ top: 0, behavior: moved || jump ? 'instant' : scrollBehavior() }); }
+    else if (atHome()) { el.stage.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }); el.title.focus({ preventScroll: true }); }
+    else if (focus || moved) focusStage(jump || moved);
   }
   function switchDay(idx, hlPart) {
     var seq = ++navSeq;
@@ -1297,6 +1324,22 @@
     el.archiveBtn.hidden = true;
   }
 
+  // Late fonts can re-wrap the text above a section that was opened directly. Land again, unless the reader has moved.
+  function settleTarget() {
+    var card = document.querySelector('.hl-card[data-targeted]');
+    if (!card || !document.fonts) return;
+    var token = renderToken, moved = false;
+    var stop = function () { moved = true; };
+    var kinds = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    kinds.forEach(function (k) { window.addEventListener(k, stop, { passive: true, once: true }); });
+    document.fonts.ready.then(function () {
+      window.requestAnimationFrame(function () {
+        if (!moved && token === renderToken && card.hasAttribute('data-targeted')) card.scrollIntoView({ behavior: 'instant', block: 'start' });
+        kinds.forEach(function (k) { window.removeEventListener(k, stop); });
+      });
+    });
+  }
+
   function init(list) {
     var prepared = prepare(list);
     entries = prepared.entries;
@@ -1314,8 +1357,19 @@
     el.archiveBtn.hidden = false;
     buildDaySelect();
     buildArchive();
+    if (el.home) {
+      $('home-read').href = '#' + entries[0].date;
+      $('home-read-day').textContent = 'Read ' + (dayLabel(entries[0].day) || 'the latest');
+      $('home-read-title').textContent = entries[0].title;
+    }
+    [$('footer-download'), $('home-download')].forEach(function (a) {
+      if (!a || !entries[0].download) return;
+      a.href = entries[0].download;
+      a.hidden = false;
+    });
     selectFromHash();
-    if (window.location.hash.indexOf('/') === -1 && window.scrollY < 80) playIntro();
+    settleTarget();
+    if (!atHome() && window.location.hash.indexOf('/') === -1 && window.scrollY < 80) playIntro();
   }
 
   /* ---------- events ---------- */
@@ -1347,16 +1401,12 @@
 
   el.brand.addEventListener('click', function (ev) {
     ev.preventDefault();
-    if (entries.length && target > 0) {
-      go(0);
-      return;
-    } else if (current === 0) {
-      hideNotice('missing-hash');
-      clearTarget();
-      if (window.location.hash || window.location.search || /\/index\.html$/i.test(window.location.pathname)) {
-        try { window.history.replaceState(null, '', new URL('./', window.location.href).pathname); } catch (err) { /* ignore */ }
-      }
+    if (entries.length && (window.location.hash || window.location.search || /\/index\.html$/i.test(window.location.pathname))) {
+      try { window.history.pushState(null, '', new URL('./', window.location.href).pathname); } catch (err) { /* ignore */ }
+      selectFromHash();
     }
+    hideNotice('missing-hash');
+    clearTarget();
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
   });
 
@@ -1375,6 +1425,7 @@
       return;
     }
     var tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : '';
+    if (atHome() && window.scrollY < window.innerHeight * 0.5) return; // home.js picks fighters with the arrows
     if (ev.target.isContentEditable || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
     if (ev.key === 'ArrowLeft' && target + 1 < entries.length) {
       ev.preventDefault();
@@ -1387,16 +1438,20 @@
     }
   });
 
-  el.fxBtn.addEventListener('click', function () {
-    var next = reduceMotion() ? 'full' : 'lite';
-    try { window.localStorage.setItem('muchoco-fx', next); } catch (e) { /* choice lasts for this visit */ }
-    if (next === 'lite') moveDecoy(false);
-    applyFx(next);
-    if (window.scrollY < 200) playIntro();
-  });
-  if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener('change', function () { if (!savedFx()) applyFx(); });
+  // The closing line-up loads only when the reader gets near it.
+  var cast = $('footer-cast');
+  if (cast && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (items, io) {
+      if (!items.some(function (it) { return it.isIntersecting; })) return;
+      io.disconnect();
+      Array.prototype.forEach.call(cast.querySelectorAll('[data-hero]'), function (s) {
+        s.style.backgroundImage = 'url("./home-' + s.dataset.hero + '.webp")';
+      });
+    }, { rootMargin: '900px 0px' }).observe(cast);
+  }
 
   window.addEventListener('hashchange', selectFromHash);
+  window.addEventListener('popstate', function () { if (!window.location.hash && !atHome()) selectFromHash(); });
 
   fetch('./days.json', { cache: 'no-cache' })
     .then(function (r) {

@@ -20,8 +20,9 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F223D'/%3E%3Cpath d='M7 8.5l3.5 3.5L7 15.5M12.5 8.5L16 12l-3.5 3.5' fill='none' stroke='%23FAF7F0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6.5 19h11' stroke='%23E85D1A' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="./saira-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./bvp-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css">
-<script src="./app.js" defer></script>
+<link rel="stylesheet" href="./style.css?v=4">
+<script src="./app.js?v=4" defer></script>
+<script src="./home.js?v=4" defer></script>
 </head>
 <body id="top">
 
@@ -31,6 +32,7 @@
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66L11.5 6.84M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.33-1.33"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8.5 8.5M18 14v3.5a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2H10"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14.5 4.5h5v5M9.5 19.5h-5v-5M19.5 4.5l-6 6M4.5 19.5l6-6"/></symbol>
@@ -77,10 +79,6 @@
     </nav>
 
     <div class="header-actions">
-      <button type="button" class="nav-btn nav-btn-fx" id="fx-btn" aria-label="Effects" aria-pressed="false">
-        <span class="fx-dot" aria-hidden="true"></span>
-        <span class="fx-long" aria-hidden="true">Effects</span><span class="fx-short" aria-hidden="true">FX</span>
-      </button>
       <button type="button" class="nav-btn nav-btn-archive" id="archive-btn" hidden>
         <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg>
         <span class="archive-btn-label">All Days</span>
@@ -95,6 +93,57 @@
 </header>
 
 <main class="main-content">
+  <section id="home" class="home" aria-labelledby="home-name" hidden>
+    <div class="home-sheet" id="home-sheet-a"></div>
+    <div class="home-sheet" id="home-sheet-b" hidden></div>
+    <div class="home-floor" aria-hidden="true"></div>
+    <img class="home-poster" id="home-poster" alt="" decoding="async">
+    <canvas class="home-canvas" id="home-canvas" aria-hidden="true"></canvas>
+    <div class="home-copy">
+      <p class="home-kicker" data-in>Cute animals, serious duels. An indie hero shooter.</p>
+      <h2 class="home-name" id="home-name"></h2>
+      <p class="home-line" id="home-line" data-in></p>
+      <div class="home-actions" data-in>
+        <button type="button" class="home-key" id="home-move">
+          <kbd aria-hidden="true">E</kbd><span id="home-move-label"></span>
+        </button>
+        <div class="home-pick" id="home-pick" role="group" aria-label="Which fox is real?" hidden>
+          <button type="button" class="home-key" data-side="left"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-left"/></svg><span>Shoot left</span></button>
+          <button type="button" class="home-key" data-side="right"><span>Shoot right</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></button>
+        </div>
+        <a class="home-more" id="home-more"><span id="home-more-label"></span></a>
+      </div>
+      <p class="home-say" id="home-say" aria-live="polite"></p>
+    </div>
+    <div class="home-bar">
+      <div class="home-slots" role="group" aria-label="Pick a fighter" data-in>
+        <button type="button" class="home-slot" aria-pressed="false">
+          <img src="./home-face-bunny.webp" width="96" height="96" alt="" decoding="async"><span>Bunny</span>
+        </button>
+        <button type="button" class="home-slot" aria-pressed="false">
+          <img src="./home-face-fox.webp" width="96" height="96" alt="" decoding="async"><span>Fox</span>
+        </button>
+        <button type="button" class="home-slot" aria-pressed="false">
+          <img src="./home-face-tiger.webp" width="96" height="96" alt="" decoding="async"><span>Tiger</span>
+        </button>
+        <button type="button" class="home-slot" aria-pressed="false">
+          <img src="./home-face-croc.webp" width="96" height="96" alt="" decoding="async"><span>Croc</span>
+        </button>
+      </div>
+      <div class="home-read-stack" data-in>
+      <a class="home-get" id="home-download" target="_blank" rel="noopener noreferrer" hidden>
+        <span>Download (Windows)</span>
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+      </a>
+      <a class="home-read" id="home-read">
+        <span class="home-read-day" id="home-read-day">Latest</span>
+        <span class="home-read-title" id="home-read-title">Read the devlog</span>
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
+      </a>
+      </div>
+    </div>
+  </section>
+
   <div class="notice wrap" data-notice="duplicate-date" role="status" hidden>
     <p></p>
     <button type="button" class="notice-close" aria-label="Dismiss notice">
@@ -116,8 +165,8 @@
   </section>
 
   <article id="entry-stage" class="entry" hidden>
-    <header class="hero-stage">
-      <div class="hero-header wrap">
+    <header class="hero-stage" id="hero-stage" data-tone="blue">
+      <div class="hero-header wide">
         <h1 id="entry-title" tabindex="-1"></h1>
         <div class="hero-meta">
           <span class="day-pill" id="day-badge" hidden><span id="day-label"></span></span>
@@ -127,19 +176,19 @@
             <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
             <span>Watch video</span>
           </a>
-          <a class="meta-ext-link" id="download-link" target="_blank" rel="noopener noreferrer" hidden>
-            <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
-            <span>Download playtest (Windows)</span>
-          </a>
         </div>
         <p class="hero-summary" id="entry-summary" hidden></p>
         <div class="changes-box" id="changes-box" hidden>
           <h2 class="changes-heading">What shipped</h2>
           <ul id="entry-changes"></ul>
         </div>
+        <a class="get-btn" id="download-link" target="_blank" rel="noopener noreferrer" hidden>
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+          <span>Download playtest (Windows)</span>
+        </a>
       </div>
 
-      <figure class="hero-media wrap">
+      <figure class="hero-media wide">
         <div class="frame frame-hero" id="hero-frame">
           <button type="button" class="frame-zoom-btn" id="hero-zoom" aria-label="Open hero image in full view">
             <img id="hero-img" width="1280" height="720" fetchpriority="high" decoding="async" alt="">
@@ -176,23 +225,20 @@
       </figcaption>
     </figure>
 
-    <nav class="mobile-jump-nav wrap" id="mobile-jump-nav" aria-label="Jump to highlight" hidden></nav>
-
-    <div class="entry-layout wrap" id="entry-layout">
-      <aside class="toc-aside" id="toc-aside" aria-label="In this entry" hidden>
-        <p class="toc-heading">In this entry</p>
-        <nav class="toc-nav" id="toc-nav"></nav>
-      </aside>
-
-      <div class="reading-col">
-        <section id="highlights-section" class="highlights" aria-labelledby="highlights-heading" hidden>
-          <div class="section-head">
+    <div class="entry-layout" id="entry-layout">
+      <section id="highlights-section" class="highlights" aria-labelledby="highlights-heading" hidden>
+        <aside class="toc-aside" id="toc-aside" aria-label="In this entry" hidden>
+          <div class="toc-inner wide">
             <h2 id="highlights-heading">Highlights</h2>
+            <nav class="toc-nav" id="toc-nav" aria-label="Jump to a highlight"></nav>
             <p class="section-meta" id="highlights-count"></p>
           </div>
-          <div id="highlights-list" class="highlights-list"></div>
-        </section>
+        </aside>
+        <div id="highlights-list" class="highlights-list"></div>
+      </section>
 
+      <div class="entry-end">
+        <div class="wide">
         <section id="minor-section" class="minor-section" aria-label="Smaller updates" hidden>
           <details id="minor-details" class="minor-box">
             <summary class="minor-summary">
@@ -213,13 +259,13 @@
         </section>
 
         <nav class="entry-footer-nav" aria-label="Browse previous or next day">
-          <button type="button" class="btn btn-outline" id="footer-prev-btn">
-            <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-left"/></svg>
-            <span class="foot-nav-text">Previous day</span>
-          </button>
           <span class="footer-counter" id="footer-counter"></span>
-          <button type="button" class="btn btn-outline" id="footer-next-btn">
-            <span class="foot-nav-text">Next day</span>
+          <button type="button" class="step-btn" id="footer-prev-btn">
+            <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-left"/></svg>
+            <span><span class="foot-nav-text">Previous day</span><span class="foot-nav-title" id="footer-prev-title"></span></span>
+          </button>
+          <button type="button" class="step-btn" id="footer-next-btn">
+            <span><span class="foot-nav-text">Next day</span><span class="foot-nav-title" id="footer-next-title"></span></span>
             <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg>
           </button>
         </nav>
@@ -227,19 +273,37 @@
     </div>
   </article>
 
-  <section id="archive-section" class="archive wrap" aria-labelledby="archive-heading" hidden>
-    <div class="section-head archive-head">
+  <section id="archive-section" class="archive" data-tone="ink" aria-labelledby="archive-heading" hidden>
+    <div class="wide">
+    <div class="archive-head">
       <h2 id="archive-heading" tabindex="-1">All devlog days</h2>
       <p class="section-meta" id="archive-count"></p>
     </div>
     <ul class="archive-grid" id="archive-grid"></ul>
+    </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-row">
-    <p>Muchoco · Indie Devlog</p>
-    <p>Dates in UTC+7 · Zero external trackers</p>
+<footer class="site-footer" data-tone="yellow">
+  <div class="wide footer-top">
+    <p class="footer-line">Cute animals, serious duels.</p>
+    <a class="get-btn" id="footer-download" target="_blank" rel="noopener noreferrer" hidden>
+      <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+      <span>Download playtest (Windows)</span>
+    </a>
+  </div>
+  <div class="footer-cast wide" id="footer-cast" aria-hidden="true">
+    <p class="footer-name">Muchoco</p>
+    <span class="footer-hero" data-hero="bunny"></span>
+    <span class="footer-hero" data-hero="tiger"></span>
+    <span class="footer-hero" data-hero="croc"></span>
+    <span class="footer-hero" data-hero="fox"></span>
+  </div>
+  <div class="footer-row">
+    <div class="wide">
+      <p>Muchoco · Indie Devlog</p>
+      <p>Dates in UTC+7 · Zero external trackers</p>
+    </div>
   </div>
 </footer>
 
