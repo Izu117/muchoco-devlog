@@ -1179,11 +1179,132 @@ h1#entry-title {
 
 .lightbox :focus-visible { outline-color: var(--sky); }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+/* ---------- Motion: <html data-fx="full|lite">, set by the Effects button ---------- */
+html:not([data-fx="full"]) { scroll-behavior: auto; }
+html:not([data-fx="full"]) *,
+html:not([data-fx="full"]) *::before,
+html:not([data-fx="full"]) *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.fx-long { display: none; }
+.fx-dot {
+  width: 9px; height: 9px; border-radius: 999px; flex: none;
+  border: 2px solid var(--on-dark-2);
+}
+.nav-btn-fx[aria-pressed="true"] .fx-dot { background: var(--coral); border-color: var(--coral); }
+@media (max-width: 359px) { .header-actions { gap: 4px; } .header-actions .nav-btn { padding: 0 6px; } .brand-name { font-size: 1.125rem; } }
+@media (min-width: 640px) and (max-width: 767px) { .brand-sub { display: none; } }
+@media (min-width: 1080px) { .fx-long { display: inline; } .fx-short { display: none; } }
+
+.title-clip { display: inline-block; clip-path: inset(-0.06em -0.2em -0.14em); }
+.title-word { display: inline-block; transform-origin: 0 100%; }
+
+.decoy { position: absolute; z-index: 1; pointer-events: none; }
+.decoy span { position: absolute; inset: 0; background: center / 100% 100% no-repeat; opacity: 0; }
+.zoom-ghost {
+  position: fixed; z-index: 50; pointer-events: none; background: center / 100% 100% no-repeat;
+  transform-origin: 0 0; border-radius: 12px;
+}
+
+/* Press, nudge, lean: nothing here changes a hit box at rest or on hover */
+html[data-fx="full"] :is(.nav-btn, .btn, .caption-btn, .play-btn, .hl-copy-btn, .lb-nav-btn, .lb-icon-btn) {
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out), scale 260ms cubic-bezier(0.34, 1.7, 0.64, 1);
+}
+html[data-fx="full"] :is(.nav-btn, .btn, .caption-btn, .play-btn, .hl-copy-btn, .lb-nav-btn, .lb-icon-btn):active:not(:disabled) {
+  scale: 0.93; transition-duration: 160ms, 160ms, 160ms, 70ms;
+}
+@media (hover: hover) {
+  html[data-fx="full"] :is(.nav-btn, .btn, .lb-nav-btn) .ic { transition: translate 260ms var(--ease-out); }
+  html[data-fx="full"] :is(#prev-btn, #footer-prev-btn, .lb-prev):hover:not(:disabled) .ic { translate: -3px 0; }
+  html[data-fx="full"] :is(#next-btn, #footer-next-btn, .lb-next):hover:not(:disabled) .ic { translate: 3px 0; }
+  html[data-fx="full"] :is(.archive-card .frame, .hl-media .frame-zoom-btn) img { transition: transform 420ms var(--ease-out); }
+  html[data-fx="full"] :is(.archive-card:hover .frame, .hl-media .frame-zoom-btn:hover) img {
+    transform: translate(var(--px, 0), var(--py, 0)) scale(1.05);
   }
 }
+
+/* Lightbox: the picture itself travels, so only the dark sheet fades */
+html[data-fx="full"] .lightbox { transition: none; }
+html[data-fx="full"] .lightbox[open] { opacity: 1; }
+html[data-fx="full"] .lightbox::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-fx="full"] .lightbox[open]::backdrop { animation: fx-fade 260ms ease-out; }
+html[data-fx="full"] .lightbox[open] :is(.lightbox-top, .lb-nav-btn) { animation: fx-fade 320ms 120ms ease-out backwards; }
+@keyframes fx-fade { from { opacity: 0; } }
+
+/* Scroll-linked depth. Browsers without scroll timelines simply show the page still. */
+@supports (animation-timeline: view()) {
+  html[data-fx="full"] .hero-header { animation: fx-sink linear both; animation-timeline: scroll(root); animation-range: 0px 520px; }
+  html[data-fx="full"] .hero-media::before { animation: fx-sun linear both; animation-timeline: scroll(root); animation-range: 0px 900px; }
+  html[data-fx="full"] :is(.hl-head, .hl-body, .hl-media, .question-card, .minor-section) {
+    animation: fx-rise linear both; animation-timeline: view(); animation-range: entry 0px entry 170px;
+  }
+  html[data-fx="full"] .archive-grid > li {
+    animation: fx-rise linear both; animation-timeline: view(); animation-range: entry 0px entry 170px;
+  }
+  @media (min-width: 640px) {
+    html[data-fx="full"] .hl-media { --rise: 72px; animation-range: entry 0px entry 240px; }
+  }
+  @media (min-width: 1024px) {
+    html[data-fx="full"] .archive-grid > li:nth-child(3n + 2) { animation-range: entry 40px entry 220px; }
+    html[data-fx="full"] .archive-grid > li:nth-child(3n) { animation-range: entry 80px entry 270px; }
+  }
+  html[data-fx="full"] .site-header::after {
+    content: ""; position: absolute; inset: auto 0 -1px; height: 3px;
+    background: var(--coral); transform-origin: 0 50%; pointer-events: none;
+    animation: fx-progress linear both; animation-timeline: scroll(root);
+  }
+}
+@keyframes fx-sink { to { transform: translateY(40px); } }
+@keyframes fx-sun { to { transform: translate(26px, -90px) scale(1.25); } }
+@keyframes fx-rise { from { opacity: 0; transform: translateY(var(--rise, 40px)); } }
+@keyframes fx-progress { from { transform: scaleX(0); } }
+
+/* Day changes (View Transitions). Names exist only while one is running. */
+html[data-vt] .site-header { view-transition-name: site-header; }
+html[data-vt] .hero-media::before { view-transition-name: sun; }
+html[data-vt] .hero-meta { view-transition-name: entry-meta; }
+html[data-vt] #day-badge { view-transition-name: day-badge; }
+html[data-vt] #entry-title { view-transition-name: entry-title; }
+html[data-vt] #entry-summary { view-transition-name: entry-summary; }
+html:is([data-vt="day"], [data-vt="land"]) #hero-frame { view-transition-name: hero; }
+html[data-vt="pick"] [data-vt-pick] { view-transition-name: hero; }
+
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: 560ms; animation-timing-function: var(--ease-out); }
+/* The old page stays solid underneath, so the ink band never flashes light. */
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: fx-fade 240ms ease-out both; mix-blend-mode: normal; }
+::view-transition-group(day-badge), ::view-transition-group(entry-meta), ::view-transition-group(entry-title), ::view-transition-group(entry-summary) { animation: none; }
+::view-transition-image-pair(day-badge) { overflow: clip; border-radius: 8px; }
+::view-transition-old(day-badge) { animation: vt-flip-out 420ms var(--ease-out) both; }
+::view-transition-new(day-badge) { animation: vt-flip-in 420ms var(--ease-out) both; }
+::view-transition-old(entry-title), ::view-transition-old(entry-meta), ::view-transition-old(entry-summary) { animation: vt-out 140ms ease-out both; }
+::view-transition-new(entry-meta) { animation: vt-in 600ms 110ms var(--ease-out) both; }
+::view-transition-new(entry-title) { animation: vt-in 620ms 80ms var(--ease-out) both; }
+::view-transition-new(entry-summary) { animation: vt-in 620ms 150ms var(--ease-out) both; }
+html[data-vt="day"]::view-transition-group(hero) { animation: none; }
+html[data-vt="day"]::view-transition-old(hero) { animation: vt-hero-out 680ms var(--ease-out) both; }
+html[data-vt="day"]::view-transition-new(hero) { animation: vt-hero-in 680ms var(--ease-out) both; }
+html[data-vt="land"]::view-transition-group(hero) { animation-duration: 680ms; z-index: 2; }
+html[data-vt="land"]::view-transition-old(hero) { animation: none; }
+/* From the archive the old hero text is far off screen: drop it, and let the sun pop in place. */
+html[data-vt="land"]::view-transition-old(entry-title),
+html[data-vt="land"]::view-transition-old(entry-meta),
+html[data-vt="land"]::view-transition-old(entry-summary),
+html[data-vt="land"]::view-transition-old(day-badge),
+html[data-vt="land"]::view-transition-old(sun) { animation: none; opacity: 0; }
+html[data-vt="land"]::view-transition-group(sun) { animation: none; }
+html[data-vt="land"]::view-transition-new(sun) { animation: vt-pop 520ms 240ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@keyframes vt-pop { from { transform: scale(0); } }
+html[data-vt="land"]::view-transition-new(hero) { animation: fx-fade 240ms ease-out both; }
+
+@keyframes vt-out { to { opacity: 0; transform: translateX(calc(var(--vt-dir) * -32px)); } }
+@keyframes vt-in { from { opacity: 0; transform: translateX(calc(var(--vt-dir) * 90px)); } }
+@keyframes vt-flip-out { to { transform: translateY(calc(var(--vt-dir) * -100%)); } }
+@keyframes vt-flip-in { from { transform: translateY(calc(var(--vt-dir) * 100%)); } }
+@keyframes vt-hero-out { to { transform: translateX(calc(var(--vt-dir) * -100vw)); } }
+@keyframes vt-hero-in { from { transform: translateX(calc(var(--vt-dir) * 100vw)); } }

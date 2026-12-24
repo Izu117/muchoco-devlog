@@ -442,6 +442,7 @@
     "title": "Which fox is real?",
     "summary": "I put 5v5 aside for now to build 1v1 duels. The goal is simple: when a match ends, you should want to hit rematch right away.",
     "image": "d06-hero-vs8.webp",
+    "decoy": { "cutout": "d06-fox-cutout.webp", "empty": "d06-fox-gone.webp", "box": [61.71875, 49.30556, 11.71875, 20.83333] },
     "width": 1280,
     "height": 720,
     "alt": "Seen from behind Tiger: two identical foxes with red scarves run side by side across the grey duel arena",
