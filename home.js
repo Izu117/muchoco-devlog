@@ -19,14 +19,14 @@
   const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
   const lite = () => root.dataset.fx !== 'full';
 
-  // Every line here is already published in the Day 06 entry.
+  // Every line here is already published in the Day 06 entry; the links go to the latest one.
   const HEROES = [
-    { id: 'bunny', name: 'Bunny', line: 'Kick someone into a pit, kick off a wall, or land on their head and bounce.', move: 'Jump', more: 'vs7-tho', color: '#ff7a3d', bits: ['#ffffff', '#1f86e0', '#ffd0b5'], yaw: -0.3, size: 1 },
-    { id: 'fox', name: 'Fox', line: 'Splits in two. The copy runs, jumps, and shoots when you do.', move: 'Split in two', more: 'vs8-cao', color: '#45aeea', bits: ['#ff6b1f', '#ffffff', '#ffb02e'], yaw: -0.5, size: 1.12 },
-    { id: 'tiger', name: 'Tiger', line: 'Six rockets in a row, and they follow your crosshair.', move: 'Fire six rockets', more: 'vs6-ho', color: '#25bfae', bits: ['#ffd23e', '#ff7a1a', '#ffffff'], yaw: -0.5, size: 1 },
-    { id: 'croc', name: 'Croc', line: 'Winds up for a moment before throwing the hook, so you can dodge it.', move: 'Throw the hook', more: 'vs7-chon-tuong', color: '#ffc42e', bits: ['#37a052', '#ffffff', '#c3d968'], yaw: -0.38, size: 0.94 },
+    { id: 'bunny', name: 'Bunny', line: 'Kick someone into a pit, kick off a wall, or land on their head and bounce.', move: 'Jump', more: 'vs82-tho', color: '#ff7a3d', bits: ['#ffffff', '#1f86e0', '#ffd0b5'], yaw: -0.3, size: 1 },
+    { id: 'fox', name: 'Fox', line: 'Splits in two. The copy runs, jumps, and shoots when you do.', move: 'Split in two', more: 'vs10-cao', color: '#45aeea', bits: ['#ff6b1f', '#ffffff', '#ffb02e'], yaw: -0.5, size: 1.12 },
+    { id: 'tiger', name: 'Tiger', line: 'Six rockets in a row, and they follow your crosshair.', move: 'Fire six rockets', more: 'vs10-ho', color: '#25bfae', bits: ['#ffd23e', '#ff7a1a', '#ffffff'], yaw: -0.5, size: 1 },
+    { id: 'croc', name: 'Croc', line: 'Winds up for a moment before throwing the hook, so you can dodge it.', move: 'Throw the hook', more: 'vs9-ca-sau', color: '#ffc42e', bits: ['#37a052', '#ffffff', '#c3d968'], yaw: -0.38, size: 0.94 },
   ];
-  const DAY = '#2026-12-23/';
+  const DAY = '#2026-12-25/';
 
   /* ---------- small maths ---------- */
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -1001,7 +1001,7 @@
     lineEl.textContent = h.line;
     $('home-move-label').textContent = h.move;
     moreLink.href = DAY + h.more;
-    $('home-more-label').textContent = h.id === 'croc' ? 'See who can duel' : `How ${h.name} plays`;
+    $('home-more-label').textContent = `How ${h.name} plays`;
     say.textContent = '';
     setName(h.name, dir);
     layout();

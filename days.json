@@ -442,7 +442,16 @@
     "title": "Which fox is real?",
     "summary": "I put 5v5 aside for now to build 1v1 duels. The goal is simple: when a match ends, you should want to hit rematch right away.",
     "image": "d06-hero-vs8.webp",
-    "decoy": { "cutout": "d06-fox-cutout.webp", "empty": "d06-fox-gone.webp", "box": [61.71875, 49.30556, 11.71875, 20.83333] },
+    "decoy": {
+      "cutout": "d06-fox-cutout.webp",
+      "empty": "d06-fox-gone.webp",
+      "box": [
+        61.71875,
+        49.30556,
+        11.71875,
+        20.83333
+      ]
+    },
     "width": 1280,
     "height": 720,
     "alt": "Seen from behind Tiger: two identical foxes with red scarves run side by side across the grey duel arena",
@@ -560,6 +569,123 @@
     ],
     "question": "So, which fox in the picture would you shoot?",
     "download": "https://drive.google.com/file/d/13Gqx8rpu2CMn2yIsH7ZUuYgVqnxYf_b6/view?usp=sharing",
+    "video": null
+  },
+  {
+    "day": 7,
+    "date": "2026-12-25",
+    "version": "VS8.1–VS10",
+    "heroVersion": "VS10",
+    "heroCaption": "Build VS10 · That ring is Croc",
+    "title": "Look down. Croc is under you.",
+    "summary": "Croc can swim through the floor now. Every fighter got a gun of their own, and there is a new build to download.",
+    "image": "d07-hero-croc-dive.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Tiger stands inside a glowing red ring on the arena floor while a red sign says Jump",
+    "highlights": [
+      {
+        "id": "vs9-ca-sau",
+        "version": "VS9",
+        "label": "Croc",
+        "title": "Jump, or get bitten",
+        "text": "Press F and Croc dives under the floor. Bullets pass right over him. A red ring shows where he is about to come up, and your only way out is to jump.",
+        "bullets": [
+          "His gun is a harpoon now. Miss, and it stays stuck where it landed.",
+          "Press R to pull it back. It hurts anyone standing in the way.",
+          "Q is the death roll: he grabs you, spins you, and throws you."
+        ],
+        "caveat": "Croc has no proper animation for these moves yet. I just tilt and spin the whole model.",
+        "image": "d07-croc-roll.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build VS10 · Croc, right after a death roll",
+        "alt": "Croc grins at Tiger from very close, with Tiger down to 190 health"
+      },
+      {
+        "id": "vs10-cao",
+        "version": "VS10",
+        "label": "Fox",
+        "title": "Hold it, then let go",
+        "text": "Fox carries a heavy revolver. Right click switches it to a charged shot: hold, wait for it to fill, and let go. A full hit sets the enemy on fire.",
+        "bullets": [
+          "Only a full charge starts the fire. The old six quick hits are gone.",
+          "You can still press F to appear behind a burning enemy.",
+          "When Fox splits, both foxes now step sideways, so it is harder to see which one is real."
+        ],
+        "image": "d07-fox-revolver.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build VS10 · A full charged shot",
+        "alt": "Fox hits Tiger with a charged shot for 75 damage and Tiger catches fire"
+      },
+      {
+        "id": "vs82-tho",
+        "version": "VS8.2–VS10",
+        "label": "Bunny",
+        "title": "Bunny kicks your gun aside",
+        "text": "Press F and Bunny flies at you feet first. If it lands, you cannot shoot for half a second. In this clip that is all Bunny needs.",
+        "bullets": [
+          "The new gun is a fast SMG. Right click empties it even faster, which only works up close.",
+          "Five new Bunny cards. Pinball lets you kick someone into a wall and stun them."
+        ],
+        "video": "d07-bunny-kick.mp4",
+        "poster": "d07-bunny-kick-poster.webp",
+        "width": 854,
+        "height": 480,
+        "mediaNote": "Build VS10 · Bot match, recorded at 10 frames per second",
+        "alt": "A Bunny bot kicks Fox, a Gun Locked sign appears, and Bunny wins the round"
+      },
+      {
+        "id": "vs10-ho",
+        "version": "VS10",
+        "label": "Tiger",
+        "title": "Roar first, hide after",
+        "text": "Press F and Tiger roars. It pushes you back and leaves a striped shield in front of him. Shoot the shield enough and it breaks.",
+        "bullets": [
+          "Catch a skill just as the shield comes up and Tiger gets his pounce back.",
+          "He has a real shotgun now. Right click fires two shells at once."
+        ],
+        "caveat": "When bots fight each other, Tiger wins the most and Bunny the least. I want to see real people play before I change the numbers.",
+        "image": "d07-tiger-shield.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build VS10 · Tiger behind the roar shield",
+        "alt": "Fox faces Tiger, who stands behind an orange tiger-striped shield"
+      },
+      {
+        "id": "hud1",
+        "version": "HUD1",
+        "label": "Screen",
+        "title": "Everything on one row",
+        "text": "Health, skills, and bullets now sit together at the bottom, close to your fighter. The face on the left turns red when you get hit.",
+        "image": "d07-hud.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build VS10 · The new duel screen",
+        "alt": "Fox aims at Bunny with health, skills, and ammo in one row along the bottom of the screen"
+      }
+    ],
+    "minor": [
+      {
+        "version": "VS8.2",
+        "text": "Tiger has 250 health in duels, up from 225."
+      },
+      {
+        "version": "VS8.2.1",
+        "text": "Bots now shoot back right after Bunny kicks them."
+      },
+      {
+        "version": "VS9",
+        "text": "Croc's old Wall Hook card is now Undertow: his bite pulls you in."
+      },
+      {
+        "version": "Not tested yet",
+        "text": "Duels over LAN and on real phones."
+      }
+    ],
+    "question": "Which gun feels too strong, and which one feels too weak?",
+    "download": "https://drive.google.com/file/d/1O37VTpzJ6PSxxJ9ShD3PUiuP4lBM64L7/view",
     "video": null
   }
 ]
