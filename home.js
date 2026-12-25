@@ -279,7 +279,7 @@
   const models = {};
   function load(id) {
     if (!models[id]) {
-      models[id] = fetch(`./home-${id}.bin?v=7`).then((r) => {
+      models[id] = fetch(`./home-${id}.bin?v=11`).then((r) => {
         if (!r.ok) throw new Error('model');
         return r.arrayBuffer();
       }).then((buf) => {

@@ -1073,9 +1073,9 @@ html:not([data-home]) .reel { display: none; }
 /* ---------- Three fighters, three stages ---------- */
 .hl-hero { aspect-ratio: var(--shape, 0.72); width: auto !important; }
 @media (min-width: 900px) { [data-hero] .hl-title { color: #FFFFFF; -webkit-text-stroke: 0.085em var(--ink); paint-order: stroke fill; letter-spacing: 0; line-height: 1.06; } }
-[data-hero="fox"] { --shape: 0.957; }
-[data-hero="bunny"] { --shape: 0.691; }
-[data-hero="tiger"] { --shape: 0.761; }
+[data-hero="fox"] { --shape: 0.960; }
+[data-hero="bunny"] { --shape: 0.699; }
+[data-hero="tiger"] { --shape: 0.770; }
 .hl-salvo { display: none; }
 .hl-salvo i {
   position: absolute; width: 104px; height: 40px;
