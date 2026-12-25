@@ -573,11 +573,11 @@
   {
     "day": 7,
     "date": "2026-12-25",
-    "version": "VS8.1–Build 4",
+    "version": "VS8.1–Build 5",
     "heroVersion": "VS10",
     "heroCaption": "Build VS10 · That ring is Croc",
     "title": "Look down. Croc is under you.",
-    "summary": "Croc can swim through the floor now. Every fighter got a gun of their own, the bots have moods, and build 4 is ready to download.",
+    "summary": "Croc can swim through the floor now. Every fighter got a gun of their own, the bots have moods, and build 5 is ready to download.",
     "image": "d07-hero-croc-dive.webp",
     "width": 1280,
     "height": 720,
@@ -662,7 +662,7 @@
           "Sneaky keeps its distance and hides. Grumpy walks right up to your face.",
           "Feral is the bot from the earlier builds, at full strength. Good luck."
         ],
-        "caveat": "Only bots and automatic tests have played build 4 so far. Tell me if a mood feels wrong.",
+        "caveat": "Only bots and automatic tests have played the newest build so far. Tell me if a mood feels wrong.",
         "image": "d07-bots-b4.webp",
         "width": 1280,
         "height": 720,
@@ -681,7 +681,7 @@
           "Fox can press F on ramps and beside walls now. It often did nothing there.",
           "Standing with your back to the purple panel no longer fills your screen with purple."
         ],
-        "caveat": "If you downloaded an earlier build today, grab it again. One Croc combo against a wall can still knock you out from full health.",
+        "caveat": "If you downloaded an earlier build, grab it again. The download is build 5 now.",
         "image": "d07-hits-b4.webp",
         "width": 1280,
         "height": 720,
@@ -703,6 +703,23 @@
           "Every round you win is a paw print next to your face.",
           "Each skill has a little picture, so you do not have to remember which key does what."
         ]
+      },
+      {
+        "id": "ban-5",
+        "version": "Build 5",
+        "label": "Build 5",
+        "title": "Win big, lose small",
+        "text": "The paper look now covers the menus, the countdown, and the end screen. The winner gets a huge portrait. The loser gets a small grey one.",
+        "bullets": [
+          "Croc could knock you out from full health with a hook, a punch into a wall, and one more shot. It took the right cards. He now has to wait longer after the punch, and my tests can no longer find that knockout.",
+          "The Heroes page shows the 1v1 gun and skills for Bunny, Fox, Tiger, and Croc."
+        ],
+        "caveat": "The 5v5 match screen still has the old look.",
+        "image": "d07-win-b5.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build 5 · Fox beats a feral Bunny",
+        "alt": "Victory screen with a large Fox portrait, a small grey Bunny, and a 3 to 2 score in paw prints"
       },
       {
         "id": "ban-2",
