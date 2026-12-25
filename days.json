@@ -568,7 +568,6 @@
       }
     ],
     "question": "So, which fox in the picture would you shoot?",
-    "download": "https://drive.google.com/file/d/13Gqx8rpu2CMn2yIsH7ZUuYgVqnxYf_b6/view?usp=sharing",
     "video": null
   },
   {
@@ -578,7 +577,7 @@
     "heroVersion": "VS10",
     "heroCaption": "Build VS10 · That ring is Croc",
     "title": "Look down. Croc is under you.",
-    "summary": "Croc can swim through the floor now. Every fighter got a gun of their own, and there is a new build to download.",
+    "summary": "Croc can swim through the floor now. Every fighter got a gun of their own, and build 2 is ready to download.",
     "image": "d07-hero-croc-dive.webp",
     "width": 1280,
     "height": 720,
@@ -664,6 +663,25 @@
         "height": 720,
         "mediaNote": "Build VS10 · The new duel screen",
         "alt": "Fox aims at Bunny with health, skills, and ammo in one row along the bottom of the screen"
+      },
+      {
+        "id": "ban-2",
+        "version": "Build 2",
+        "label": "Build 2",
+        "title": "Now you can see it coming",
+        "text": "I fixed a few things the same day. When an enemy switches to their second fire mode, a round sign pops up over their head.",
+        "bullets": [
+          "Two shells means Tiger, a blue ring means Fox, and orange chevrons mean Bunny. The fake fox shows the ring too, so no easy answers.",
+          "Mashing right click no longer locks Tiger's gun. It could jam for about six seconds before.",
+          "All 26 cards have their own badge, so you can tell similar ones apart.",
+          "Croc turns see-through while you aim, so his big head is out of your way."
+        ],
+        "caveat": "I have not changed the balance yet. If you downloaded the first build today, grab this one instead.",
+        "image": "d07-mode-signs.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build 2 · Two foxes, two blue rings",
+        "alt": "Tiger faces two identical foxes, each with a round blue ring sign floating above its head"
       }
     ],
     "minor": [
