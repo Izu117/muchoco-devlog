@@ -924,6 +924,19 @@ html[data-home] .hero-header { animation: none !important; }
 .home-poster { position: absolute; right: 3%; bottom: 7%; height: 86%; width: auto; max-width: none; pointer-events: none; }
 .home:not([data-still]) .home-poster { display: none; }
 
+/* Loading: the health bar from the game, standing where the fighter will land. */
+.home-load {
+  position: absolute; z-index: 3; left: 71%; top: 58%; translate: -50% -50%;
+  display: grid; grid-template: "face num" auto "face bar" auto / 76px 216px; align-items: end; gap: 4px 10px;
+  pointer-events: none;
+}
+.home-load[hidden] { display: none; }
+.home-load-face { grid-area: face; width: 76px; height: 76px; border: 3px solid var(--ink); border-radius: 8px; background: var(--hero); object-fit: cover; }
+.home-load-num { grid-area: num; padding-left: 6px; font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.home-load-bar { grid-area: bar; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; height: 28px; padding: 5px; background: var(--ink); transform: skewX(-14deg); }
+.home-load-bar i { background: #FFFFFF; transform-origin: 0 50%; scale: 0 1; }
+@media (max-width: 899px) { .home-load { left: 50%; } }
+
 .home-copy {
   position: absolute; left: max(var(--pad), (100% - 1240px) / 2); top: 0; bottom: 104px;
   width: min(480px, 44%); pointer-events: none;

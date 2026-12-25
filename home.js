@@ -275,13 +275,73 @@
     }
   }
 
+  /* ---------- loading bar ---------- */
+  // Follows the bytes that really arrived. It stands where the fighter will land and never covers the links.
+  const loader = {
+    el: $('home-load'), on: false, seen: 0, parts: { set: 0, build: 0 },
+    set(part, v) { this.parts[part] = Math.max(this.parts[part] || 0, Math.min(1, v)); },
+    open() {
+      if (!this.el || lite()) return Promise.resolve();
+      this.on = true;
+      this.el.hidden = false;
+      return new Promise((done) => {
+        this.done = done;
+        let last = 0;
+        const tick = (now) => {
+          if (!this.on) return;
+          const goal = (this.parts[HEROES[current].id] || 0) * 0.4 + this.parts.set * 0.45 + this.parts.build * 0.15;
+          // Bytes come in lumps; the bar catches up smoothly, a full run takes at least 0.6 s.
+          // Switching fighters mid-load never makes it run backwards.
+          this.seen = Math.max(this.seen, Math.min(goal, this.seen + (last ? Math.min(0.05, (now - last) / 1000) : 0) * 1.7));
+          last = now;
+          this.draw();
+          if (this.seen > 0.999) this.close(); else window.requestAnimationFrame(tick);
+        };
+        window.requestAnimationFrame(tick);
+      });
+    },
+    draw() {
+      const n = Math.round(this.seen * 100);
+      if (n === this.last) return;
+      this.last = n;
+      this.el.setAttribute('aria-valuenow', n);
+      this.el.children[1].textContent = `${n}%`;
+      [...this.el.children[2].children].forEach((s, i) => { s.style.scale = `${clamp(this.seen * 5 - i, 0, 1)} 1`; });
+    },
+    close() {
+      if (!this.on) return;
+      this.on = false;
+      this.done();
+      const gone = () => { this.el.hidden = true; };
+      if (!this.el.animate) { gone(); return; }
+      this.el.animate([{ opacity: 1, scale: 1 }, { opacity: 1, scale: 1.08, offset: 0.35 }, { opacity: 0, scale: 0.7 }], { duration: 260, easing: 'ease-out', fill: 'forwards' }).finished.then(gone, gone);
+    },
+  };
+  // A compressed reply reports a length that does not match what we read, so the known size steps in.
+  async function pull(r, part, size) {
+    if (!r.body || !loader.on) return r.arrayBuffer();
+    const total = (!r.headers.get('content-encoding') && +r.headers.get('content-length')) || size;
+    const reader = r.body.getReader();
+    const chunks = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      loader.set(part, (got / total) * 0.99);
+    }
+    loader.set(part, 1);
+    return new Blob(chunks).arrayBuffer();
+  }
+
   /* ---------- models ---------- */
   const models = {};
   function load(id) {
     if (!models[id]) {
       models[id] = fetch(`./home-${id}.bin?v=11`).then((r) => {
         if (!r.ok) throw new Error('model');
-        return r.arrayBuffer();
+        return pull(r, id, 330700);
       }).then((buf) => {
         const size = new DataView(buf).getUint32(4, true);
         const m = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, size)));
@@ -301,6 +361,7 @@
 
   /* ---------- the harbour ---------- */
   const world = { on: false, rise: 0, t: 0 };
+  let opening = null;
   async function loadWorld() {
     if (world.asked || !gl || lite() || !('DecompressionStream' in window) || /[?&]world=0/.test(window.location.search)) return;
     world.asked = true;
@@ -311,13 +372,15 @@
       const breath = (ms) => new Promise((done) => { window.setTimeout(done, ms); });
       const r = await fetch('./home-world.bin?v=7');
       if (!r.ok) return;
-      const buf = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      const packed = new Blob([await pull(r, 'set', 397017)]);
+      const buf = await new Response(packed.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
       const set = {};
       for (const [k, v, p] of made) {
         // Reading a program before it is ready would freeze the page.
         while (gl && par && !gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR)) await breath(8);
         if (!gl) return;
         set[k] = build(...v, p);
+        loader.set('build', Object.keys(set).length / made.length);
         await breath(0);
       }
       if (!gl) return;
@@ -1038,9 +1101,17 @@
     }
     const back = world.on && actors.find((a) => a.hero === h && !a.fake && !a.shrink);
     if (back) { back.leaving = false; back.vx = 0; back.tx = base(); return; } // still standing there
-    const set = first ? Promise.race([loadWorld(), new Promise((done) => { window.setTimeout(done, 1500); })]) : null;
-    Promise.all([load(h.id), set]).then(([m]) => {
+    if (first) {
+      const full = loader.open();
+      // Whatever the harbour does, the bar can finish: without it the plain stage stays.
+      const ready = loadWorld().then(() => { loader.set('set', 1); loader.set('build', 1); return full; });
+      // On a slow line the fighter stops waiting; the harbour rises when it arrives.
+      opening = Promise.race([ready, new Promise((done) => { window.setTimeout(done, 7000); })]);
+    }
+    if (loader.on) loader.el.children[0].src = `./home-face-${h.id}.webp`;
+    Promise.all([load(h.id), opening]).then(([m]) => {
       if (!gl || mine !== token) return;
+      loader.close();
       const a = new Actor(m, h);
       a.play('enter', first ? 0 : 0.12, 1.35);
       a.landing = 0.62;
@@ -1059,6 +1130,7 @@
   /* ---------- moves ---------- */
   // No WebGL, a lost context, or effects off: a still picture stands in.
   function still() {
+    loader.close();
     delete home.dataset.live;
     home.dataset.still = 'true';
     poster.src = `./home-${HEROES[current].id}.webp`;
