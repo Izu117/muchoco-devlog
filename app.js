@@ -126,6 +126,7 @@
     var s = whole % 60;
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
+  function plain(note) { return str(note).replace(/^Build [^·]+(· |$)/, ''); }
   function posInt(v) {
     return typeof v === 'number' && isFinite(v) && v > 0 && Math.floor(v) === v ? v : null;
   }
@@ -663,6 +664,77 @@
     if (document.hidden) pauseAllVideos();
   });
 
+  /* ---------- the reel under the home stage ---------- */
+  (function () {
+    var v = $('reel-video'), btn = $('reel-play');
+    if (!v || !btn) return;
+    var picks = Array.prototype.slice.call(document.querySelectorAll('.reel-pick'));
+    var cuts = [[0, 0], [2.5, 1], [5.1, 2], [7.6, 3], [10.1, 2], [14.2, 3]];
+    var stopped = reduceMotion(), seen = false, live = -1;
+    function play() { var p = v.play(); if (p) p.catch(function () {}); }
+    function mark() {
+      var who = 0;
+      cuts.forEach(function (c) { if (v.currentTime >= c[0] - 0.02) who = c[1]; });
+      if (who === live) return;
+      live = who;
+      picks.forEach(function (b, i) { if (i === who) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }
+    function tick() { mark(); if (!v.paused) window.requestAnimationFrame(tick); }
+    function face() {
+      btn.setAttribute('aria-pressed', v.paused ? 'false' : 'true');
+      btn.querySelector('span').textContent = v.paused ? 'Play' : 'Pause';
+      btn.querySelector('use').setAttribute('href', v.paused ? '#i-play' : '#i-pause');
+    }
+    function toggle() { stopped = !v.paused; if (stopped) v.pause(); else play(); }
+    v.addEventListener('play', function () { face(); tick(); });
+    v.addEventListener('pause', face);
+    v.addEventListener('seeked', mark);
+    v.addEventListener('click', toggle);
+    btn.addEventListener('click', toggle);
+    picks.forEach(function (b) {
+      b.addEventListener('click', function () { v.currentTime = Number(b.dataset.at); stopped = false; play(); });
+    });
+    mark();
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (it) { if (it[0].isIntersecting && !stopped) v.preload = 'auto'; }, { rootMargin: '60% 0px' }).observe(v);
+    new IntersectionObserver(function (it) {
+      seen = it[it.length - 1].intersectionRatio >= 0.35;
+      if (seen && !stopped && !document.hidden) play(); else if (!seen) v.pause();
+    }, { threshold: [0, 0.35] }).observe(v);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else if (seen && !stopped) play(); });
+  })();
+
+  /* On the home stage the header is only a name and two links over the sky; the bar arrives with the reading. */
+  var stageBar = (function () {
+    var head = $('site-header'), was = null;
+    function set() {
+      var on = !!el.home && !el.home.hidden && window.scrollY < el.home.offsetHeight - head.offsetHeight;
+      if (on !== was) { was = on; head.classList.toggle('is-stage', on); }
+    }
+    window.addEventListener('scroll', set, { passive: true });
+    window.addEventListener('resize', set);
+    return set;
+  })();
+
+  /* One bar at a time: the page header steps aside while the chapter strip is stuck to the top. */
+  (function () {
+    var list = $('hl-list') || el.hlList;
+    var head = $('site-header'), inside = false;
+    if (!list || !head || !('IntersectionObserver' in window)) return;
+    // Set on the two bars only: a flag on <html> would restyle the whole page mid-scroll.
+    function swap() {
+      var away = inside && !head.contains(document.activeElement);
+      head.classList.toggle('is-away', away);
+      el.tocAside.classList.toggle('is-top', away);
+    }
+    head.addEventListener('focusin', swap);
+    head.addEventListener('focusout', function () { window.setTimeout(swap, 0); });
+    new IntersectionObserver(function (it) {
+      inside = it[it.length - 1].isIntersecting;
+      swap();
+    }, { rootMargin: '-110px 0px -88% 0px' }).observe(list);
+  })();
+
   /* ---------- highlight builders ---------- */
   function buildVideoMedia(h, token, videos) {
     var wrap = node('div', 'hl-media');
@@ -707,7 +779,7 @@
     controls.append(playBtn, scrubWrap);
 
     var metaRow = node('div', 'clip-meta-row');
-    var note = node('span', 'media-note', h.mediaNote || (h.version ? 'Build ' + h.version + ' · Muted clip' : 'Muted clip'));
+    var note = node('span', 'media-note', plain(h.mediaNote) || 'Muted clip');
     var open = makeCaptionLink('Open clip');
     metaRow.append(note, open);
 
@@ -834,7 +906,7 @@
 
     var src = safeMedia(h.image);
     var galleryIdx = -1;
-    var captionText = h.mediaNote || (h.version ? 'Build ' + h.version : '');
+    var captionText = plain(h.mediaNote);
     if (src) {
       galleryIdx = galleryItems.length;
       galleryItems.push({ src: src, alt: h.alt, title: h.title, caption: captionText, frame: frame });
@@ -895,9 +967,6 @@
     if (h.label && (!h.technical || h.label.toLowerCase() !== 'under the hood')) {
       metaRow.appendChild(node('span', 'hl-tag', h.label));
     }
-    if (h.version) {
-      metaRow.appendChild(node('span', 'build-pill', h.version));
-    }
 
     var copyGroup = node('div', 'hl-copy-group');
     var copiedNote = node('span', 'hl-copied-note', 'Copied');
@@ -942,7 +1011,19 @@
       var cut = node('span', 'hl-hero');
       cut.setAttribute('aria-hidden', 'true');
       cut.style.backgroundImage = 'url("./home-' + hero + '.webp")';
+      card.dataset.hero = hero;
       card.appendChild(cut);
+      if (hero === 'fox') {
+        var twin = cut.cloneNode(false);
+        twin.classList.add('hl-hero--twin');
+        card.appendChild(twin);
+      }
+      if (hero === 'tiger') {
+        var salvo = node('div', 'hl-salvo');
+        salvo.setAttribute('aria-hidden', 'true');
+        for (var n = 0; n < 6; n++) { var one = node('i'); one.style.setProperty('--n', n); salvo.appendChild(one); }
+        card.appendChild(salvo);
+      }
     }
     card.appendChild(media);
     hlCards.push({ id: h.id, card: card, title: title });
@@ -993,7 +1074,7 @@
     var frag = document.createDocumentFragment();
     e.minor.forEach(function (m) {
       var li = node('li');
-      li.appendChild(node('span', 'minor-ver', m.version || 'Note'));
+      if (/^[A-Z][a-z]/.test(m.version)) li.appendChild(node('span', 'minor-ver', m.version));
       li.appendChild(node('span', 'minor-text', m.text));
       frag.appendChild(li);
     });
@@ -1033,7 +1114,7 @@
     el.dayLabel.textContent = dl;
     el.date.textContent = formatDate(e.date);
     el.date.setAttribute('datetime', e.date);
-    el.version.hidden = !e.version;
+    el.version.hidden = true; // build codes stay in the data; visitors never need them
     el.version.textContent = e.version;
     el.title.textContent = e.title;
     el.summary.textContent = e.summary;
@@ -1059,8 +1140,7 @@
 
     el.heroFrame.style.aspectRatio = (e.width && e.height) ? e.width + ' / ' + e.height : '16 / 9';
     if (e.width && e.height) { el.heroImg.width = e.width; el.heroImg.height = e.height; }
-    var hv = e.heroVersion || e.version;
-    var heroCaption = e.heroCaption || (hv ? 'Build ' + hv : '');
+    var heroCaption = plain(e.heroCaption);
     el.heroNote.textContent = heroCaption;
 
     var heroSrc = safeMedia(e.image);
@@ -1153,7 +1233,6 @@
       t.setAttribute('datetime', e.date);
       t.textContent = formatDate(e.date);
       meta.appendChild(t);
-      if (e.version) meta.appendChild(node('span', 'card-build', e.version));
       var tag = node('span', 'now-tag', 'Reading');
       tag.hidden = true;
       meta.appendChild(tag);
@@ -1226,6 +1305,7 @@
     if (!el.home || el.home.hidden === !on) return false;
     el.home.hidden = !on;
     rootEl.toggleAttribute('data-home', on);
+    stageBar();
     return true;
   }
   function commit(idx, hlPart, jump) {

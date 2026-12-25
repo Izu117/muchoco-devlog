@@ -20,9 +20,9 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F223D'/%3E%3Cpath d='M7 8.5l3.5 3.5L7 15.5M12.5 8.5L16 12l-3.5 3.5' fill='none' stroke='%23FAF7F0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6.5 19h11' stroke='%23E85D1A' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="./saira-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./bvp-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css?v=5">
-<script src="./app.js?v=5" defer></script>
-<script src="./home.js?v=5" defer></script>
+<link rel="stylesheet" href="./style.css?v=8">
+<script src="./app.js?v=8" defer></script>
+<script src="./home.js?v=8" defer></script>
 </head>
 <body id="top">
 
@@ -140,6 +140,25 @@
         <span class="home-read-title" id="home-read-title">Read the devlog</span>
         <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
       </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reel" class="reel" aria-labelledby="reel-title">
+    <div class="reel-head wide">
+      <h2 id="reel-title">Same rooftop. Four ways to cross it.</h2>
+      <p>This is the real game: 5v5 on the Market map, with bots on both sides and the computer running the route.</p>
+    </div>
+    <div class="reel-frame">
+      <video id="reel-video" src="./home-reel.mp4" poster="./home-reel.webp" width="1600" height="606" muted loop playsinline preload="none" aria-label="Bunny, Fox, Tiger, and Croc run the same rooftop route in turn. Tiger and Croc each knock out a Fox."></video>
+    </div>
+    <div class="reel-bar wide">
+      <button type="button" class="reel-play" id="reel-play" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Play</span></button>
+      <div class="reel-picks" role="group" aria-label="Jump to a fighter">
+        <button type="button" class="reel-pick" data-at="0">Bunny</button>
+        <button type="button" class="reel-pick" data-at="2.5">Fox</button>
+        <button type="button" class="reel-pick" data-at="10.1">Tiger</button>
+        <button type="button" class="reel-pick" data-at="14.2">Croc</button>
       </div>
     </div>
   </section>

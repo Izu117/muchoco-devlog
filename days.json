@@ -396,7 +396,7 @@
       {
         "id": "m1-m2-kiem-3d",
         "version": "M1 · M2-v6",
-        "label": "Aim Parity & 3D Sweep",
+        "label": "Fair Aim",
         "title": "If a move looks broken, cut it",
         "text": "Crouching, crawling through vents, and climbing ledges kept twisting the characters, so I took them out. Aiming is simpler too: bullets go where the crosshair points, whether you aim down sights or not.",
         "caveat": "Windows only so far. No phone test and no match on two real PCs yet.",

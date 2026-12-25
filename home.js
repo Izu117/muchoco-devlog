@@ -112,12 +112,16 @@
   const SHADOW_FN = `
     uniform sampler2D uMap; uniform float uMapOn; uniform float uTexel; varying vec3 vSun;
     float tap(vec2 q, float d) { vec4 s = texture2D(uMap, q); return step(d, dot(s, vec4(1.0, 1.0 / 255.0, 1.0 / 65025.0, 0.0))); }
+    float corner(vec2 q, float d) {
+      vec2 f = fract(q / uTexel - 0.5), b = (floor(q / uTexel - 0.5) + 0.5) * uTexel;
+      return mix(mix(tap(b, d), tap(b + vec2(uTexel, 0.0), d), f.x), mix(tap(b + vec2(0.0, uTexel), d), tap(b + uTexel, d), f.x), f.y);
+    }
     float sunlit(float bias) {
       if (uMapOn < 0.5 || abs(vSun.x - 0.5) > 0.49 || abs(vSun.y - 0.5) > 0.49 || vSun.z > 0.99) return 1.0;
-      float d = vSun.z - bias, s = 0.0;
-      vec2 f = fract(vSun.xy / uTexel - 0.5), b = (floor(vSun.xy / uTexel - 0.5) + 0.5) * uTexel;
-      float a00 = tap(b, d), a10 = tap(b + vec2(uTexel, 0.0), d), a01 = tap(b + vec2(0.0, uTexel), d), a11 = tap(b + uTexel, d);
-      return mix(mix(a00, a10, f.x), mix(a01, a11, f.x), f.y);
+      float d = vSun.z - bias;
+      if (uMapOn < 1.5) return corner(vSun.xy, d);
+      vec2 e = vec2(uTexel * 1.6, uTexel * 0.55);
+      return 0.25 * (corner(vSun.xy + e.xy, d) + corner(vSun.xy - e.xy, d) + corner(vSun.xy + vec2(-e.y, e.x), d) + corner(vSun.xy + vec2(e.y, -e.x), d));
     }`;
   const SET_VS = `${SET_MOVE}
     attribute vec4 aSoft; attribute vec4 aCol; uniform mat4 uView; uniform vec4 uProj; uniform vec2 uShift; uniform mat4 uSunView; uniform float uInk;
@@ -188,6 +192,19 @@
       c = mix(c, vec3(1.0), max(step(f1, 0.0), step(abs(f2), 0.055 + wave * 0.12)) * 0.9);
       c *= mix(vec3(0.62, 0.66, 0.86), vec3(1.0), sunlit(0.002));
       gl_FragColor = vec4(mix(c, uFog, fog), 1.0);
+    }`;
+  const SKY_VS = `attribute vec3 aPos; varying vec2 vAt; void main() { vAt = vec2(aPos.x, aPos.z * 2.0 - 1.0); gl_Position = vec4(vAt, 0.999, 1.0); }`;
+  // From the fighter's colour down to the haze at the horizon, with printed dots up high.
+  const SKY_FS = `
+    precision highp float; varying vec2 vAt; uniform vec3 uFog; uniform vec3 uTop; uniform vec3 uSky;
+    void main() {
+      float h = clamp((vAt.y - uSky.x) / max(0.2, 1.0 - uSky.x), 0.0, 1.0);
+      vec3 c = mix(uFog, uTop, smoothstep(0.0, 0.9, h));
+      vec2 g = mat2(0.7071, 0.7071, -0.7071, 0.7071) * gl_FragCoord.xy / uSky.y;
+      float d = length(fract(g) - 0.5);
+      float size = 0.42 * smoothstep(0.35, 1.25, h + vAt.x * 0.18);
+      c = mix(c, c * 0.9 + uTop * uTop * 0.06, (1.0 - smoothstep(size - 0.06, size + 0.06, d)) * step(0.02, size));
+      gl_FragColor = vec4(c, 1.0);
     }`;
   const DEPTH_FS = `
     precision highp float; varying float vDepth;
@@ -262,7 +279,7 @@
   const models = {};
   function load(id) {
     if (!models[id]) {
-      models[id] = fetch(`./home-${id}.bin?v=5`).then((r) => {
+      models[id] = fetch(`./home-${id}.bin?v=7`).then((r) => {
         if (!r.ok) throw new Error('model');
         return r.arrayBuffer();
       }).then((buf) => {
@@ -288,18 +305,20 @@
     if (world.asked || !gl || lite() || !('DecompressionStream' in window) || /[?&]world=0/.test(window.location.search)) return;
     world.asked = true;
     try {
-      const src = { prog: [SET_VS, SET_FS], depth: [SET_DEPTH_VS, DEPTH_FS], hero: [HERO_DEPTH_VS, DEPTH_FS], sea: [SEA_VS, SEA_FS] };
+      const src = { prog: [SET_VS, SET_FS], depth: [SET_DEPTH_VS, DEPTH_FS], hero: [HERO_DEPTH_VS, DEPTH_FS], sea: [SEA_VS, SEA_FS], sky: [SKY_VS, SKY_FS] };
       const made = Object.entries(src).map(([k, v]) => [k, v, start(...v)]);
+      const par = gl.getExtension('KHR_parallel_shader_compile');
       const breath = (ms) => new Promise((done) => { window.setTimeout(done, ms); });
-      const r = await fetch('./home-world.bin?v=5');
+      const r = await fetch('./home-world.bin?v=7');
       if (!r.ok) return;
       const buf = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-      await breath(350);
       const set = {};
       for (const [k, v, p] of made) {
+        // Reading a program before it is ready would freeze the page.
+        while (gl && par && !gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR)) await breath(8);
         if (!gl) return;
         set[k] = build(...v, p);
-        await breath(20);
+        await breath(0);
       }
       if (!gl) return;
       const size = new DataView(buf).getUint32(4, true);
@@ -312,7 +331,8 @@
       set.map = shadowMap(view.phone ? 1024 : 2048);
       Object.assign(world, m, set, { on: true, sea_: m.sea, sea: set.sea });
       // Everyone moves to their spot on the quay; the camera is already there.
-      cam.x = cam.from = cam.to = m.spots[HEROES[current].id];
+      cam.x = cam.lag = cam.to = m.spots[HEROES[current].id];
+      cam.v = 0;
       for (const a of actors) { a.x += cam.x; a.tx += cam.x; }
       for (const b of bits) b.p[0] += cam.x;
       for (const s of shots) s.p[0] += cam.x;
@@ -433,7 +453,7 @@
     W = r.width;
     H = r.height;
     const phone = W < 760;
-    const cap = slow > 1 ? 1 : 2;
+    const cap = [2, 1.25, 1][slow];
     dpr = Math.min(window.devicePixelRatio || 1, cap, Math.sqrt(5e6 / (W * H)));
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
       canvas.width = Math.round(W * dpr);
@@ -454,20 +474,20 @@
     view = { phone, units, dist, cx: phone ? 0 : 0.42, feetY: 1 - 2 * feet, cam: 1.1, aspect: W / H };
   }
   // One camera for everything: it looks at the fighter's chest, sways with the pointer, flies between spots and lifts off on scroll.
-  const cam = { x: 0, from: 0, to: 0, t: 1, time: 1, eye: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], b: [0, 0, 1], oy: 0, cx: 0, m: new Float32Array(16), sun: new Float32Array(16) };
+  const cam = { x: 0, lag: 0, to: 0, v: 0, up: 0, side: 0, intro: 1, eye: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], b: [0, 0, 1], oy: 0, cx: 0, m: new Float32Array(16), sun: new Float32Array(16) };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const unit = (v) => { const l = Math.hypot(...v) || 1; return v.map((c) => c / l); };
   function aimCamera() {
     const s = smooth(scrollShare);
-    const fly = Math.sin(Math.PI * smooth(cam.t));
-    const far = Math.min(1, Math.abs(cam.to - cam.from) / 14);
-    const live = world.on ? smooth(world.rise / 0.5) : 0;
-    const tilt = (0.13 + s * 0.42 + fly * far * 0.16) * live;
-    const d = view.dist * (1 - s * 0.16 * (1 - live) + live * (s * 0.7 + fly * far * 0.55));
-    const turn = (aim.x * 0.07 + (cam.t < 1 ? Math.sign(cam.to - cam.from) * fly * -0.16 : 0)) * live;
+    const live = world.on ? 1 : 0;
+    const open = cam.intro * cam.intro;
+    const t = world.t;
+    const tilt = (0.13 + s * 0.42 + cam.up * 0.17 + open * 0.2) * live;
+    const d = view.dist * (1 - s * 0.16 * (1 - live) + live * (s * 0.7 + cam.up * 1.05 + open * 0.75));
+    const turn = (aim.x * 0.085 + cam.side * -0.13 + open * -0.35 + Math.sin(t * 0.31) * 0.011) * live;
     const at = [cam.x, view.cam, 0];
-    const lift = tilt - aim.y * 0.025 * live;
+    const lift = tilt - aim.y * 0.03 * live + Math.sin(t * 0.43) * 0.005 * live;
     cam.b = [Math.sin(turn) * Math.cos(lift), Math.sin(lift), Math.cos(turn) * Math.cos(lift)];
     cam.r = unit(cross([0, 1, 0], cam.b));
     cam.u = cross(cam.b, cam.r);
@@ -553,11 +573,23 @@
     }
     if (world.on) {
       world.t += dt;
-      world.rise = Math.min(1.45, world.rise + dt * 0.62);
-      if (cam.t < 1) cam.t = Math.min(1, cam.t + dt / cam.time);
-      cam.x = mix(cam.from, cam.to, smooth(cam.t));
+      if (home.dataset.live) {
+        world.rise = Math.min(1.45, world.rise + dt * 0.78);
+        cam.intro *= Math.exp(-dt * 2.1);
+      }
+      // A spring chasing a target that itself eases off: soft start, soft stop, and a new choice only bends the path.
+      const n = Math.max(1, Math.ceil(dt / 0.006));
+      for (let i = 0; i < n; i++) {
+        const h = dt / n;
+        cam.lag += (cam.to - cam.lag) * (1 - Math.exp(-h * 8.5));
+        cam.v += ((cam.lag - cam.x) * 30 - cam.v * 11) * h;
+        cam.x += cam.v * h;
+      }
+      const k3 = 1 - Math.exp(-dt * 5.5);
+      cam.up += (Math.min(1, Math.abs(cam.v) / 17) - cam.up) * k3;
+      cam.side += (clamp(cam.v / 17, -1, 1) - cam.side) * k3;
       const k2 = 1 - Math.exp(-dt * 5);
-      for (let i = 0; i < 3; i++) sky.now[i] += (sky.goal[i] - sky.now[i]) * k2;
+      for (let i = 0; i < 3; i++) { sky.now[i] += (sky.goal[i] - sky.now[i]) * k2; sky.top[i] += (sky.topGoal[i] - sky.top[i]) * k2; }
     }
     for (const a of actors) {
       a.wait = Math.max(0, (a.wait || 0) - dt);
@@ -565,7 +597,7 @@
       a.step(dt);
       if (a.leaving && world.on) {
         // The camera leaves; the fighter stays on the quay until out of sight.
-        if (cam.t >= 1 && Math.abs(a.x - cam.x) > 2) a.dead = true;
+        if (Math.abs(cam.to - cam.x) < 0.4 && Math.abs(a.x - cam.x) > 2) a.dead = true;
       } else if (a.leaving) {
         a.vx += dt * 46;
         a.x += a.vx * dt;
@@ -686,8 +718,8 @@
   }
 
   const shade = [0.62, 0.66, 0.84];
-  const sky = { now: [0.6, 0.8, 0.95], goal: [0.6, 0.8, 0.95] };
-  const pale = (hex) => rgb(hex).map((v) => mix(v, 1, 0.5));
+  const sky = { now: [0.6, 0.8, 0.95], goal: [0.6, 0.8, 0.95], top: [0.3, 0.7, 0.9], topGoal: [0.3, 0.7, 0.9] };
+  const pale = (hex) => rgb(hex).map((v, i) => mix(v, [1, 0.97, 0.9][i], 0.6));
   // Orthographic view from the sun, moved in whole texels so shadow edges do not crawl.
   function aimSun() {
     const b = unit([-0.62, 0.62, 0.48]);
@@ -765,11 +797,23 @@
       camera(p);
       gl.uniformMatrix4fv(p.u.uSunView, false, cam.sun);
       gl.uniform1i(p.u.uMap, 0);
-      gl.uniform1f(p.u.uMapOn, world.map ? 1 : 0);
+      gl.uniform1f(p.u.uMapOn, world.map ? (view.phone || slow ? 1 : 2) : 0);
       gl.uniform1f(p.u.uTexel, world.map ? 1 / world.map.size : 1);
       gl.uniform3fv(p.u.uFog, sky.now);
     };
-    let p = world.prog;
+    let p = world.sky;
+    gl.useProgram(p.p);
+    attribs(p.a, true);
+    gl.disable(gl.DEPTH_TEST);
+    gl.uniform3fv(p.u.uFog, sky.now);
+    gl.uniform3fv(p.u.uTop, sky.top);
+    gl.uniform3f(p.u.uSky, project([cam.eye[0] - cam.b[0] * 400, 4, cam.eye[2] - cam.b[2] * 400])[1], 9 * dpr, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, world.quad);
+    gl.vertexAttribPointer(p.a.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    attribs(p.a, false);
+    gl.enable(gl.DEPTH_TEST);
+    p = world.prog;
     gl.useProgram(p.p);
     attribs(p.a, true);
     lightUp(p);
@@ -915,9 +959,9 @@
     last = now;
     const dt = clamp(gap / 1000, 0, 0.05);
     // A screen that keeps missing frames gets fewer pixels, once.
-    if (seen++ > 20 && slow < 2 && gap < 200) {
-      late = gap > 26 ? late + 1 : Math.max(0, late - 0.5);
-      if (late > 24) { slow = 2; world.map = null; layout(); }
+    if (seen++ > 40 && slow < 2 && gap < 200) {
+      late = gap > 19 ? late + 1 : Math.max(0, late - 0.5);
+      if (late > 24) { slow += 1; late = 0; if (slow > 1) world.map = null; layout(); }
     }
     scrollShare = clamp(window.scrollY / H, 0, 1);
     freeze = Math.max(0, freeze - dt);
@@ -966,7 +1010,8 @@
     const [under, over] = sheets;
     over.style.setProperty('--c', h.color);
     sky.goal = pale(h.color);
-    if (first) sky.now = [...sky.goal];
+    sky.topGoal = rgb(h.color);
+    if (first) { sky.now = [...sky.goal]; sky.top = [...sky.topGoal]; }
     home.style.setProperty('--hero', h.color);
     if (first || lite() || !over.animate) under.style.setProperty('--c', h.color);
     else {
@@ -989,26 +1034,25 @@
     if (!gl) return;
     for (const a of actors) if (!a.leaving) { a.leaving = true; a.vx = 2; }
     if (world.on) {
-      cam.from = cam.x;
       cam.to = base();
-      cam.t = 0;
-      cam.time = 0.8 + Math.min(0.7, Math.abs(cam.to - cam.from) * 0.018);
     }
-    load(h.id).then((m) => {
+    const back = world.on && actors.find((a) => a.hero === h && !a.fake && !a.shrink);
+    if (back) { back.leaving = false; back.vx = 0; back.tx = base(); return; } // still standing there
+    const set = first ? Promise.race([loadWorld(), new Promise((done) => { window.setTimeout(done, 1500); })]) : null;
+    Promise.all([load(h.id), set]).then(([m]) => {
       if (!gl || mine !== token) return;
       const a = new Actor(m, h);
       a.play('enter', first ? 0 : 0.12, 1.35);
       a.landing = 0.62;
       a.x = a.tx = base();
       // Drop in as the camera arrives.
-      if (world.on) { a.wait = cam.t < 1 ? cam.time * (1 - cam.t) * 0.45 : 0; actors = actors.filter((o) => o.hero !== h); }
+      if (world.on) { a.wait = Math.min(0.55, Math.abs(cam.to - cam.x) * 0.034); actors = actors.filter((o) => o.hero !== h); }
       a.step(0);
       a.look(0, 0);
       actors.push(a);
       delete home.dataset.still;
       home.dataset.live = 'true';
       wake();
-      if (first) window.setTimeout(loadWorld, 250);
     }).catch(() => { if (mine === token) still(); });
   }
 
