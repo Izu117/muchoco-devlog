@@ -773,126 +773,119 @@
   {
     "day": 8,
     "date": "2026-12-26",
-    "version": "Build 12",
-    "heroVersion": "Build 12",
-    "heroCaption": "Build 12 · Two rounds down, three rare cards",
-    "title": "Down 0–2? Pick something wild.",
-    "summary": "Lose the first two rounds and the game offers you three rare cards. There are six in total, and they are in the new build.",
-    "image": "d08-hero-rare-cards.webp",
+    "version": "Build 14",
+    "heroVersion": "Build 14",
+    "heroCaption": "Build 14 · Both fighters take a rare card",
+    "title": "Prismatic time!",
+    "summary": "Now both fighters pick a card after every round. Sometimes you both get a rare one. There are twelve new cards, and they are in the new build.",
+    "image": "d08b-hero-prismatic.webp",
     "width": 1280,
     "height": 720,
-    "alt": "Pick a Card screen with three rainbow-edged rare cards for Fox: Three Foxes, Ricochet, and Rocket Boots",
+    "alt": "Prismatic Time screen with three rainbow-edged rare cards for Fox: Flame Swap, Fire Door, and Rocket Boots",
     "highlights": [
       {
-        "id": "ban-12-cao",
-        "version": "Build 12",
-        "label": "Fox",
-        "title": "One fox too many",
-        "text": "With Three Foxes, Fox vanishes for one second and leaves two fakes behind. Hit either fake and both go up in smoke.",
+        "id": "ban-14-cards",
+        "version": "Build 14",
+        "label": "Cards",
+        "title": "Both of you pick",
+        "text": "At the start of a match, and after every round someone wins, you and your enemy each take a card.",
         "bullets": [
-          "The first version was too strong. In bot matches Fox won 54% of rounds without the card and 67% with it.",
-          "I tried a shorter vanish. It changed nothing.",
-          "What helped was letting one hit end both fakes, and keeping them around for 3 seconds instead of 4. Now it is 61%."
+          "Sometimes it is PRISMATIC TIME and you both pick from rare cards. That happens at most twice a match.",
+          "Rocket Boots is a rare card anyone can get: hold Space in the air to fly."
         ],
-        "caveat": "Croc still loses about 73% of rounds against a Fox with this card. I am not done with it.",
-        "image": "d08-three-foxes.webp",
+        "caveat": "The boots do not work yet for the player who joins over LAN.",
+        "image": "d08b-both-pick.webp",
         "width": 1280,
         "height": 720,
-        "mediaNote": "Build 12 · Before and after one hit, zoomed in",
-        "alt": "Left: three foxes stand side by side. Right: one hit later, one fox is left next to two puffs of smoke"
+        "mediaNote": "Build 14 · Croc’s turn to choose",
+        "alt": "Prismatic Time screen with three rare cards for Croc: Chain Vault, Wall Swim, and Rocket Boots"
       },
       {
-        "id": "ban-12-tho",
-        "version": "Build 12",
-        "label": "Bunny",
-        "title": "The third jump burns",
-        "text": "Triple Jump gives Bunny one more jump in the air. The third one shoots off in the direction you are holding and burns whoever is below.",
-        "bullets": [
-          "Stomp on a head and your E is ready again."
-        ],
-        "image": "d08-triple-jump.webp",
-        "width": 1280,
-        "height": 720,
-        "mediaNote": "Build 12 · Tiger, standing in the wrong place",
-        "alt": "Bunny blasts upward above Tiger, leaving a ring of smoke in the air and fire on the floor"
-      },
-      {
-        "id": "ban-12-ca-sau",
-        "version": "Build 12",
+        "id": "ban-14-ca-sau",
+        "version": "Build 14",
         "label": "Croc",
-        "title": "Mind the wire",
-        "text": "Live Wire gives Croc two harpoons. Stick both of them somewhere and an electric wire runs between them. It hurts and slows you down.",
+        "title": "Let go of the rope",
+        "text": "Every Croc can now press Space while flying along the harpoon rope and jump off with all that speed. You do not need a card for it.",
         "bullets": [
-          "Go around it, or put a wall in between. You can jump over it if it is low enough."
+          "Chain Vault: jump off the rope and your harpoon is ready again.",
+          "Wall Swim: your dive goes up walls.",
+          "Breach: jump out of your dive like a rocket.",
+          "Live Wire from the last build is still here."
         ],
-        "caveat": "The bots are clumsy with this one, so I do not know yet how good it is in real hands.",
-        "image": "d08-live-wire.webp",
+        "image": "d08b-rope-jump.webp",
         "width": 1280,
         "height": 720,
-        "mediaNote": "Build 12 · Tiger, caught on the wire",
-        "alt": "Two harpoons stand in the floor on either side of Tiger with a glowing electric wire between them"
+        "mediaNote": "Build 14 · Croc, off the rope and coming at Tiger",
+        "alt": "Croc drops out of the air in front of Tiger, with the harpoon rope stretched across the screen"
       },
       {
-        "id": "ban-12-ho",
-        "version": "Build 12",
+        "id": "ban-14-ho",
+        "version": "Build 14",
         "label": "Tiger",
-        "title": "Pounce first, rockets second",
-        "text": "Air Strike is simple. Land a pounce, and two rockets come down on the same spot. If you get pounced on, run.",
-        "image": "d08-air-strike.webp",
+        "title": "Ride your own rocket",
+        "text": "Rocket Ride does what it says. Fire your rockets, press E, and climb on one.",
+        "bullets": [
+          "Roar Back: shots your shield eats come back in one blast.",
+          "Shield Ram: pounce with your shield still up.",
+          "Air Strike is still here."
+        ],
+        "image": "d08b-rocket-ride.webp",
         "width": 1280,
         "height": 720,
-        "mediaNote": "Build 12 · Croc has less than a second to move",
-        "alt": "Tiger lands right in front of Croc, with a target ring on the floor and a rocket streaking in"
+        "mediaNote": "Build 14 · Tiger, about to leave the floor",
+        "alt": "Tiger climbs onto a big red and white rocket while Croc stands ahead"
       },
       {
-        "id": "ban-12-ricochet",
-        "version": "Build 12",
-        "label": "Ricochet",
-        "title": "Shoot the wall instead",
-        "text": "Any fighter can take Ricochet. A bullet that hits a wall bounces once, then hits harder.",
+        "id": "ban-14-tho",
+        "version": "Build 14",
+        "label": "Bunny",
+        "title": "Springs, walls, and a thrown magazine",
+        "text": "Spring Pads turns your wall kicks into springs. Anyone can use them, so watch where you leave them.",
         "bullets": [
-          "A thin line shows where the bounce will go.",
-          "A bounced bullet never counts as a head shot."
+          "Wall Run: launch into a wall and run along it.",
+          "Mag Bomb: press R to toss your magazine, then kick it like a bomb.",
+          "Triple Jump is still here, but a stomp no longer gives you E back."
         ],
-        "image": "d08-ricochet.webp",
+        "image": "d08b-spring-pads.webp",
         "width": 1280,
         "height": 720,
-        "mediaNote": "Build 12 · Tiger hits an enemy around the corner",
-        "alt": "Tiger fires at a wall and the pellets bounce back into an enemy behind the purple panel"
+        "mediaNote": "Build 14 · Bunny and a few springs",
+        "alt": "Bunny stands among glowing blue spring rings"
       },
       {
-        "id": "ban-12-giay",
-        "version": "Build 12",
-        "label": "Boots",
-        "title": "Hold Space to fly",
-        "text": "Any fighter can take Rocket Boots too. Hold Space in the air and up you go, for about a second.",
+        "id": "ban-14-cao",
+        "version": "Build 14",
+        "label": "Fox",
+        "title": "A door in the wall",
+        "text": "With Fire Door, a charged shot burns a door straight through cover. Fox also got weaker.",
         "bullets": [
-          "Land for a moment and they fill up again.",
-          "A skill that throws or stuns you empties them."
+          "Flame Swap: press F to swap places with your flame.",
+          "Copycat: your fake copies your enemy’s steps.",
+          "The revolver hits for less, and the Three Foxes vanish is now half a second."
         ],
-        "caveat": "The boots do not work over LAN yet.",
-        "image": "d08-rocket-boots.webp",
+        "caveat": "Fox is still too strong against Croc: in bot matches with cards, Fox wins 71% of the time. Against Tiger with no cards, it is the other way round.",
+        "image": "d08b-fire-door.webp",
         "width": 1280,
         "height": 720,
-        "mediaNote": "Build 12 · Fox, somewhere above Tiger",
-        "alt": "Fox flies high above the arena on rocket boots while Tiger looks up from the floor"
+        "mediaNote": "Build 14 · Fox makes a new way in",
+        "alt": "Fox stands in front of a burning doorway cut through a wall"
       }
     ],
     "minor": [
       {
-        "version": "Bots",
-        "text": "A bot that is two rounds down gets a rare card too."
+        "version": "Removed",
+        "text": "The old rule that gave rare cards when you were down 0–2 is gone. So is the Ricochet card. Both were in the build from earlier today."
       },
       {
-        "version": "Comebacks",
-        "text": "In bot matches, rare cards did not bring more comebacks than normal cards."
+        "version": "Older builds",
+        "text": "Download again from the same link. It always has the newest build."
       },
       {
         "version": "Not tested yet",
-        "text": "All the numbers here come from bots. Nobody has told me how these cards feel yet. LAN and real phones are untested too."
+        "text": "All the numbers here come from bots, and the pictures are staged in the game. Nobody has told me how these cards feel. LAN and real phones are untested too."
       }
     ],
-    "question": "You are down 0–2. Which rare card do you take?",
+    "question": "Which card was fun, and which one did nothing?",
     "download": "https://drive.google.com/file/d/1O37VTpzJ6PSxxJ9ShD3PUiuP4lBM64L7/view",
     "video": null
   }
