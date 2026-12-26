@@ -577,7 +577,7 @@
     "heroVersion": "VS10",
     "heroCaption": "Build VS10 · That ring is Croc",
     "title": "Look down. Croc is under you.",
-    "summary": "Croc can swim through the floor now. Every fighter got a gun of their own, the bots have moods, and build 5 is ready to download.",
+    "summary": "Croc can swim through the floor now. Every fighter got a gun of their own, the bots have moods, and there was a new build to download.",
     "image": "d07-hero-croc-dive.webp",
     "width": 1280,
     "height": 720,
@@ -662,7 +662,7 @@
           "Sneaky keeps its distance and hides. Grumpy walks right up to your face.",
           "Feral is the bot from the earlier builds, at full strength. Good luck."
         ],
-        "caveat": "Only bots and automatic tests have played the newest build so far. Tell me if a mood feels wrong.",
+        "caveat": "Only bots and automatic tests had played this build when I wrote this. Tell me if a mood feels wrong.",
         "image": "d07-bots-b4.webp",
         "width": 1280,
         "height": 720,
@@ -681,7 +681,7 @@
           "Fox can press F on ramps and beside walls now. It often did nothing there.",
           "Standing with your back to the purple panel no longer fills your screen with purple."
         ],
-        "caveat": "If you downloaded an earlier build, grab it again. The download is build 5 now.",
+        "caveat": "If you downloaded an earlier build, grab it again. The link always has the newest one.",
         "image": "d07-hits-b4.webp",
         "width": 1280,
         "height": 720,
@@ -767,6 +767,132 @@
       }
     ],
     "question": "Which gun feels too strong, and which one feels too weak?",
+    "download": "https://drive.google.com/file/d/1O37VTpzJ6PSxxJ9ShD3PUiuP4lBM64L7/view",
+    "video": null
+  },
+  {
+    "day": 8,
+    "date": "2026-12-26",
+    "version": "Build 12",
+    "heroVersion": "Build 12",
+    "heroCaption": "Build 12 · Two rounds down, three rare cards",
+    "title": "Down 0–2? Pick something wild.",
+    "summary": "Lose the first two rounds and the game offers you three rare cards. There are six in total, and they are in the new build.",
+    "image": "d08-hero-rare-cards.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Pick a Card screen with three rainbow-edged rare cards for Fox: Three Foxes, Ricochet, and Rocket Boots",
+    "highlights": [
+      {
+        "id": "ban-12-cao",
+        "version": "Build 12",
+        "label": "Fox",
+        "title": "One fox too many",
+        "text": "With Three Foxes, Fox vanishes for one second and leaves two fakes behind. Hit either fake and both go up in smoke.",
+        "bullets": [
+          "The first version was too strong. In bot matches Fox won 54% of rounds without the card and 67% with it.",
+          "I tried a shorter vanish. It changed nothing.",
+          "What helped was letting one hit end both fakes, and keeping them around for 3 seconds instead of 4. Now it is 61%."
+        ],
+        "caveat": "Croc still loses about 73% of rounds against a Fox with this card. I am not done with it.",
+        "image": "d08-three-foxes.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build 12 · Before and after one hit, zoomed in",
+        "alt": "Left: three foxes stand side by side. Right: one hit later, one fox is left next to two puffs of smoke"
+      },
+      {
+        "id": "ban-12-tho",
+        "version": "Build 12",
+        "label": "Bunny",
+        "title": "The third jump burns",
+        "text": "Triple Jump gives Bunny one more jump in the air. The third one shoots off in the direction you are holding and burns whoever is below.",
+        "bullets": [
+          "Stomp on a head and your E is ready again."
+        ],
+        "image": "d08-triple-jump.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build 12 · Tiger, standing in the wrong place",
+        "alt": "Bunny blasts upward above Tiger, leaving a ring of smoke in the air and fire on the floor"
+      },
+      {
+        "id": "ban-12-ca-sau",
+        "version": "Build 12",
+        "label": "Croc",
+        "title": "Mind the wire",
+        "text": "Live Wire gives Croc two harpoons. Stick both of them somewhere and an electric wire runs between them. It hurts and slows you down.",
+        "bullets": [
+          "Go around it, or put a wall in between. You can jump over it if it is low enough."
+        ],
+        "caveat": "The bots are clumsy with this one, so I do not know yet how good it is in real hands.",
+        "image": "d08-live-wire.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build 12 · Tiger, caught on the wire",
+        "alt": "Two harpoons stand in the floor on either side of Tiger with a glowing electric wire between them"
+      },
+      {
+        "id": "ban-12-ho",
+        "version": "Build 12",
+        "label": "Tiger",
+        "title": "Pounce first, rockets second",
+        "text": "Air Strike is simple. Land a pounce, and two rockets come down on the same spot. If you get pounced on, run.",
+        "image": "d08-air-strike.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build 12 · Croc has less than a second to move",
+        "alt": "Tiger lands right in front of Croc, with a target ring on the floor and a rocket streaking in"
+      },
+      {
+        "id": "ban-12-ricochet",
+        "version": "Build 12",
+        "label": "Ricochet",
+        "title": "Shoot the wall instead",
+        "text": "Any fighter can take Ricochet. A bullet that hits a wall bounces once, then hits harder.",
+        "bullets": [
+          "A thin line shows where the bounce will go.",
+          "A bounced bullet never counts as a head shot."
+        ],
+        "image": "d08-ricochet.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build 12 · Tiger hits an enemy around the corner",
+        "alt": "Tiger fires at a wall and the pellets bounce back into an enemy behind the purple panel"
+      },
+      {
+        "id": "ban-12-giay",
+        "version": "Build 12",
+        "label": "Boots",
+        "title": "Hold Space to fly",
+        "text": "Any fighter can take Rocket Boots too. Hold Space in the air and up you go, for about a second.",
+        "bullets": [
+          "Land for a moment and they fill up again.",
+          "A skill that throws or stuns you empties them."
+        ],
+        "caveat": "The boots do not work over LAN yet.",
+        "image": "d08-rocket-boots.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Build 12 · Fox, somewhere above Tiger",
+        "alt": "Fox flies high above the arena on rocket boots while Tiger looks up from the floor"
+      }
+    ],
+    "minor": [
+      {
+        "version": "Bots",
+        "text": "A bot that is two rounds down gets a rare card too."
+      },
+      {
+        "version": "Comebacks",
+        "text": "In bot matches, rare cards did not bring more comebacks than normal cards."
+      },
+      {
+        "version": "Not tested yet",
+        "text": "All the numbers here come from bots. Nobody has told me how these cards feel yet. LAN and real phones are untested too."
+      }
+    ],
+    "question": "You are down 0–2. Which rare card do you take?",
     "download": "https://drive.google.com/file/d/1O37VTpzJ6PSxxJ9ShD3PUiuP4lBM64L7/view",
     "video": null
   }

@@ -19,7 +19,7 @@
   const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
   const lite = () => root.dataset.fx !== 'full';
 
-  // Every line here is already published in the Day 06 entry; the links go to the latest one.
+  // Every line here is already published in the Day 06 entry; the links go to the entry that explains each kit.
   const HEROES = [
     { id: 'bunny', name: 'Bunny', line: 'Kick someone into a pit, kick off a wall, or land on their head and bounce.', move: 'Jump', more: 'vs82-tho', color: '#ff7a3d', bits: ['#ffffff', '#1f86e0', '#ffd0b5'], yaw: -0.3, size: 1 },
     { id: 'fox', name: 'Fox', line: 'Splits in two. The copy runs, jumps, and shoots when you do.', move: 'Split in two', more: 'vs10-cao', color: '#45aeea', bits: ['#ff6b1f', '#ffffff', '#ffb02e'], yaw: -0.5, size: 1.12 },
