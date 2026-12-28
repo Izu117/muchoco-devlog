@@ -681,7 +681,7 @@
           "Fox can press F on ramps and beside walls now. It often did nothing there.",
           "Standing with your back to the purple panel no longer fills your screen with purple."
         ],
-        "caveat": "If you downloaded an earlier build, grab it again. The link always has the newest one.",
+        "caveat": "If you downloaded an earlier build, grab it again. The link has the last one I uploaded.",
         "image": "d07-hits-b4.webp",
         "width": 1280,
         "height": 720,
@@ -878,7 +878,7 @@
       },
       {
         "version": "Older builds",
-        "text": "Download again from the same link. It always has the newest build."
+        "text": "Download again from the same link. It has the last build I uploaded."
       },
       {
         "version": "Not tested yet",
@@ -886,6 +886,112 @@
       }
     ],
     "question": "Which card was fun, and which one did nothing?",
+    "download": "https://drive.google.com/file/d/1O37VTpzJ6PSxxJ9ShD3PUiuP4lBM64L7/view",
+    "video": null
+  },
+  {
+    "day": 9,
+    "date": "2026-12-27",
+    "version": "Party build",
+    "heroVersion": "Party build",
+    "heroCaption": "The menu now has a Party button, for up to 10 players",
+    "title": "Nine friends, one room.",
+    "summary": "My friend group is nine people, so 1v1 was not enough. I built a Party mode for up to 10. It is not in the download yet: that is still the 1v1 build 14.",
+    "image": "d09-hero-party.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Muchoco main menu with Kiki the Bunny and two large buttons: Duel 1v1 and Party 10P",
+    "highlights": [
+      {
+        "id": "party-modes",
+        "version": "Party build",
+        "label": "Party",
+        "title": "Three ways to fight",
+        "text": "Two of us have a PC and seven have a phone, so the builds are made to play in one room. One hosts, up to nine join, and bots can fill the empty seats. You play on Market or Harbor.",
+        "bullets": [
+          "Team Fight: first team to 30 knockouts, or 3 minutes. You are back after 3 seconds.",
+          "Tag Grab: a knockout drops a tag. Enemies grab it to score. Your team grabs it to deny them.",
+          "FFA King: everyone for themselves. The leader wears a golden crown. Izu’s decoys wear a fake one.",
+          "1v1 Duel is still there."
+        ],
+        "caveat": "So far the only room is a test on one computer, with up to 10 simulated players. No friends have joined yet, and no PC has played a phone.",
+        "image": "d09-market.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Menu screenshot · the Market map behind Riku the Tiger",
+        "alt": "Muchoco main menu with Riku the Tiger standing in front of the Market map"
+      },
+      {
+        "id": "party-new",
+        "version": "Party build",
+        "label": "Heroes",
+        "title": "A frog and a cloud join",
+        "text": "Party now has six fighters. The new two are Otis the Frog and Sora the Cloud.",
+        "bullets": [
+          "Otis bounces people: a blob that throws them up, a lily pad to jump from, and a trampoline zone.",
+          "Sora has a gust pistol, a paper bird and a doorbell trap.",
+          "Hot Potato: a ball counts down from 5 over your head. Hit or touch someone to pass it on."
+        ],
+        "caveat": "This picture shows the menu, not the new skills. I have no Party match pictures yet.",
+        "image": "d09-roster.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Menu screenshot · the hero list, with Bruno the Croc picked",
+        "alt": "Heroes screen with a row of twelve fighter portraits and Bruno the Croc’s skills on the right"
+      },
+      {
+        "id": "party-chaos",
+        "version": "Party build",
+        "label": "Chaos",
+        "title": "Then it gets silly",
+        "text": "Once a minute, an event takes over for 30 seconds. When the match ends, the game hands out award cards.",
+        "bullets": [
+          "Events include OTIS’S MOON PARTY!, VERA’S BIG BRAINS! and HACHI’S PUPPY PANIC!",
+          "Awards include ONE-ANIMAL ARMY, CLUTCH GREMLIN, MORAL SUPPORT and STORMTROOPER. At most four show up in a match.",
+          "FFA is shorter, so it only gets one event."
+        ],
+        "image": "d09-vera.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Menu screenshot · Vera the Owl hosts one of the events",
+        "alt": "Heroes screen with Vera the Owl and her skill list"
+      },
+      {
+        "id": "party-names",
+        "version": "Party build",
+        "label": "Names",
+        "title": "Everyone has a name now",
+        "text": "Bunny, Fox, Tiger and Croc are now Kiki, Izu, Riku and Bruno. The other eight are Otis, Sora, Vera, Rocco, Louie, Bao, Hachi and Enzo.",
+        "image": "d09-kiki.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Menu screenshot · Kiki, formerly just Bunny",
+        "alt": "Heroes screen showing the name Kiki above the Bunny’s skill list"
+      }
+    ],
+    "minor": [
+      {
+        "version": "1v1 over LAN",
+        "text": "Before this, I made 1v1 Duel playable against a friend over LAN. It was only tried on one computer and is not in the download yet."
+      },
+      {
+        "version": "Phones",
+        "text": "Android has an app file. For iPhone I have only the project that still has to be built on a Mac."
+      },
+      {
+        "version": "Phone aim",
+        "text": "On touch screens only, aim slows down by up to 40% near an enemy and gets a soft pull while you drag or fire. It stops at walls."
+      },
+      {
+        "version": "Sound",
+        "text": "21 new sound clips, made from free CC0 gun and hit sounds."
+      },
+      {
+        "version": "Not tested yet",
+        "text": "A real PC against a real phone, how the phone aim feels, how it sounds, and how it looks on a phone screen."
+      }
+    ],
+    "question": "Which mode do we try first when all nine of us are online?",
     "download": "https://drive.google.com/file/d/1O37VTpzJ6PSxxJ9ShD3PUiuP4lBM64L7/view",
     "video": null
   }
