@@ -994,5 +994,112 @@
     "question": "Which mode do we try first when all nine of us are online?",
     "download": "https://drive.google.com/file/d/1O37VTpzJ6PSxxJ9ShD3PUiuP4lBM64L7/view",
     "video": null
+  },
+  {
+    "day": 10,
+    "date": "2026-12-30",
+    "version": "Party build",
+    "heroVersion": "Party build",
+    "heroCaption": "Town, one of the three new Party maps",
+    "title": "A town to fight in.",
+    "summary": "Since Day 09, Party has grown from six fighters to twelve and from two maps to five. None of this is in the download yet: that is still the 1v1 build 14.",
+    "image": "d10-hero-town.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Kiki the Bunny, seen from behind, on a street between houses in the Town map",
+    "highlights": [
+      {
+        "id": "party-maps",
+        "version": "Party build",
+        "label": "Maps",
+        "title": "Three new maps",
+        "text": "Plaza, Pool and Town join Market and Harbor. Everyone in the room votes on the next one.",
+        "bullets": [
+          "Town has portals, water spouts that throw you up and shop doors that break."
+        ],
+        "caveat": "My camera test still fails in two places: it pokes into walls on Pool and jumps suddenly on Town.",
+        "image": "d10-pool.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Automated camera test picture, on the Pool map",
+        "alt": "A swimming pool with a wooden raft, lifebuoys and a Pool Rules sign"
+      },
+      {
+        "id": "party-twelve",
+        "version": "Party build",
+        "label": "Heroes",
+        "title": "All twelve can fight",
+        "text": "On Day 09 six of them were in Party. Vera, Rocco, Louie, Bao, Hachi and Enzo have now joined.",
+        "bullets": [
+          "Vera can fly with a jetpack.",
+          "Rocco the Turtle has a new look, different from Bruno the Croc."
+        ],
+        "image": "d10-roster.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Menu screenshot: Rocco the Turtle picked",
+        "alt": "Hero pick screen with Rocco the Turtle and a row of twelve fighter portraits"
+      },
+      {
+        "id": "party-izu",
+        "version": "Party build",
+        "label": "Izu",
+        "title": "Izu gets a second gun",
+        "text": "Izu the Fox has a new body, a new portrait and a new way of fighting.",
+        "bullets": [
+          "Right click pulls a second pistol for a short burst: 3 shots from each, then an 18 second wait.",
+          "Three hits mark an enemy, and then Izu can blink behind them.",
+          "The one-handed stance is new, and the blink has a new look."
+        ],
+        "caveat": "Tried by my automated tests. How strong and how good it feels still needs real matches.",
+        "image": "d10-izu.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Menu screenshot: new body and skill list. The menu still shows an old gun.",
+        "alt": "Izu the Fox in a blue coat beside a list of skills"
+      },
+      {
+        "id": "party-zipline",
+        "version": "Party build",
+        "label": "Zipline",
+        "title": "Ladders out, ziplines in",
+        "text": "Town has four ziplines: two take you straight up and two cross overhead. Press F to grab one.",
+        "caveat": "You cannot shoot while riding yet.",
+        "image": "d10-zipline.webp",
+        "width": 1280,
+        "height": 720,
+        "mediaNote": "Posed test picture of Kiki riding a line",
+        "alt": "Kiki the Bunny hanging from a zipline that crosses a street in Town"
+      }
+    ],
+    "minor": [
+      {
+        "version": "Match flow",
+        "text": "A 15 second warm-up, a short shield after you come back and a pause menu on Esc."
+      },
+      {
+        "version": "Reading a fight",
+        "text": "You can see where damage came from and what knocked you out, plus a knockout list and a scoreboard."
+      },
+      {
+        "version": "Moving",
+        "text": "Ctrl crouches. In Party you are still as easy to hit while crouched, which I need to fix."
+      },
+      {
+        "version": "Looks",
+        "text": "New menu colours, and new guns for Otis, Sora, Vera and Rocco."
+      },
+      {
+        "version": "Still working on",
+        "text": "Climbing up ledges in Town and fixing gaps that are too narrow to use."
+      },
+      {
+        "version": "Not tested yet",
+        "text": "Ten real players on separate computers and phones."
+      }
+    ],
+    "question": "Which new map should we try first?",
+    "download": "https://drive.google.com/file/d/1O37VTpzJ6PSxxJ9ShD3PUiuP4lBM64L7/view",
+    "video": null
   }
 ]
